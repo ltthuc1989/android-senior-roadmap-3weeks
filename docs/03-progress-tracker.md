@@ -1,0 +1,221 @@
+# 03 — Progress Tracker
+
+> Tick box mỗi phần hoàn thành. Commit note hằng ngày để tự mình thấy tiến bộ.
+
+---
+
+## 📅 Tuần 1 — Foundation (Days 1-7)
+
+### Day 01 — Kotlin + Coroutines
+- [ ] Lý thuyết (07:00–10:00)
+- [ ] Code thực chiến (10:00–16:00)
+- [ ] Bài tập đóng cửa (17:00–19:00)
+- [ ] Checkpoint: Trả lời 5/5 câu không nhìn docs
+- [ ] Note commit
+
+### Day 02 — Flow + Concurrency
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: build 1 Flow pipeline có retry + combine
+- [ ] Note commit
+
+### Day 03 — Android Fundamentals
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: giải thích process death + SavedStateHandle
+- [ ] Note commit
+
+### Day 04 — Architecture
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: vẽ Clean Arch diagram cho chat screen
+- [ ] Note commit
+
+### Day 05 — Modularization
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: convert 1 feature sang module riêng
+- [ ] Note commit
+
+### Day 06 — Compose (CRITICAL)
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: build chat UI với Compose + preview + test
+- [ ] Note commit
+
+### Day 07 — KMP + Compose Multiplatform
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: hiểu expect/actual, share 1 logic iOS-Android
+- [ ] Note commit
+
+### 📝 Tuần 1 retrospective
+```
+1. 3 điều học được tuần này:
+   -
+   -
+   -
+
+2. 3 điểm còn yếu cần bổ sung tuần 2:
+   -
+   -
+   -
+
+3. Thời gian thực tế vs plan (10h/ngày): __%
+4. Mức độ sẵn sàng Compose /10: __
+5. Có cần kéo thêm 1 ngày cho chủ đề nào? __
+```
+
+---
+
+## 📅 Tuần 2 — Advanced (Days 8-14)
+
+### Day 08 — Networking
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: Retrofit + auth refresh không race condition
+- [ ] Note commit
+
+### Day 09 — Realtime (WebSocket + gRPC)
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: WebSocket client production-grade
+- [ ] Note commit
+
+### Day 10 — Database
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: viết Room migration v1 → v2
+- [ ] Note commit
+
+### Day 11 — Testing
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: test ViewModel + Compose screen đạt >80% coverage
+- [ ] Note commit
+
+### Day 12 — Performance
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: Baseline Profile + đo startup time
+- [ ] Note commit
+
+### Day 13 — Security
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: cert pinning + biometric auth
+- [ ] Note commit
+
+### Day 14 — AI Tools + On-device AI
+- [ ] Lý thuyết
+- [ ] Code thực chiến
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: ML Kit Smart Reply demo + dùng Cursor refactor
+- [ ] Note commit
+
+### 📝 Tuần 2 retrospective
+```
+1. Áp dụng được gì từ tuần 1? __
+2. Weak spot cần fix trước tuần 3: __
+3. Đã apply công ty nào? __
+```
+
+---
+
+## 📅 Tuần 3 — Interview Practice (Days 15-21)
+
+### Day 15 — DSA Array/String/Hash
+- [ ] 10 bài LeetCode Medium
+- [ ] Mỗi bài think-aloud, timer 30p
+- [ ] Note pattern học được
+- [ ] Checkpoint: pass 7/10 trong 30p
+
+### Day 16 — DSA Tree/Graph
+- [ ] 10 bài LeetCode Medium
+- [ ] Note pattern BFS/DFS/Topo
+- [ ] Checkpoint: pass 7/10 trong 30p
+
+### Day 17 — DSA DP/Heap/Backtrack
+- [ ] 8 bài LeetCode Medium
+- [ ] Note DP state formulation
+- [ ] Checkpoint: pass 5/8
+
+### Day 18 — System Design: Grab Chat (CRITICAL)
+- [ ] Tự design từ đầu, 60p
+- [ ] So sánh với template
+- [ ] Record voice + review
+- [ ] Checkpoint: trình bày lại được 100% framework trong 60p
+
+### Day 19 — System Design: Ride + Payment
+- [ ] 2 cases, 60p mỗi case
+- [ ] Record voice
+- [ ] Checkpoint: identify đúng non-functional requirements
+
+### Day 20 — Full Mock Interview
+- [ ] 10p behavioral
+- [ ] 45p coding
+- [ ] 60p system design
+- [ ] Self-score /10 từng phần
+- [ ] Note weak point
+
+### Day 21 — Behavioral + Final
+- [ ] 8 STAR stories hoàn chỉnh
+- [ ] Record voice từng câu
+- [ ] Review toàn bộ roadmap
+- [ ] Nghỉ ngơi buổi tối
+
+### 📝 Tuần 3 retrospective
+```
+1. Pass rate self-estimate: __%
+2. Top 3 strength: __
+3. Top 3 weakness residual: __
+4. Plan sau tuần 3: __
+```
+
+---
+
+## 🎯 Final checklist trước pv Grab
+
+### Technical
+- [ ] Giải Medium LeetCode trong 30-40p
+- [ ] Giải thích StateFlow vs SharedFlow vs LiveData
+- [ ] Compose recomposition rules
+- [ ] Clean Arch dependency flow
+- [ ] WebSocket reconnect strategy
+- [ ] Baseline Profile usage
+
+### System Design
+- [ ] Grab Chat end-to-end
+- [ ] Ride-hailing matching
+- [ ] Payment flow
+- [ ] Framework: Requirements → API → Data → Client → Scale
+
+### Behavioral (8 stories)
+- [ ] Tech decision ownership
+- [ ] Failed project + lesson
+- [ ] Biggest impact (có metrics)
+- [ ] Mentor/onboard
+- [ ] Push-back stakeholder
+- [ ] Learn new tech fast
+- [ ] AI tool usage
+- [ ] Cross-team collab (reframe solo dev)
+
+### Logistics
+- [ ] CV updated
+- [ ] LinkedIn public, có keyword
+- [ ] 3 companies applied as warm-up
+- [ ] Grab applied
+- [ ] English: smooth 30-min conversation
+- [ ] Setup zoom/camera/mic cho onsite virtual

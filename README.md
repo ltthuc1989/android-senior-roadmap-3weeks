@@ -1,0 +1,105 @@
+# Android Senior — 3 Weeks Interview Prep Roadmap
+
+> Nhắm **Senior Android Engineer** tại Grab Vietnam, cũng áp dụng cho MoMo / Zalo / Be / Ahamove / Shopee và các cty senior mobile khác.
+> **Volume:** 3 tuần × 10h/ngày = **210 giờ**.
+
+---
+
+## 📊 Tổng quan
+
+| Tuần | Trọng tâm | Deliverable |
+|------|-----------|-------------|
+| **Tuần 1** | Foundation: Kotlin, Android, Architecture, Compose, KMP | 1 demo app mini-chat với Compose + Clean Arch |
+| **Tuần 2** | Advanced: Network, Realtime, DB, Testing, Performance, Security, AI | 1 WebSocket client production-grade + báo cáo performance |
+| **Tuần 3** | Interview: DSA + System Design + Behavioral + Mock | 7 system design docs + 30 LeetCode solved + 8 STAR stories |
+
+---
+
+## 🗂️ Mục lục
+
+### Tài liệu nền
+- [00 — Tổng quan & Đánh giá tỉ lệ pass](docs/00-overview.md)
+- [01 — Nghiên cứu công ty VN](docs/01-company-research.md)
+- [02 — AI requirements cho senior mobile](docs/02-ai-requirements.md)
+- [03 — Progress tracker](docs/03-progress-tracker.md)
+
+### Tuần 1 — Foundation
+- [Day 01 — Kotlin + Coroutines](docs/week-1/day-01-kotlin-coroutines.md)
+- [Day 02 — Flow + Concurrency patterns](docs/week-1/day-02-flow-concurrency.md)
+- [Day 03 — Android fundamentals + Process/Memory](docs/week-1/day-03-android-fundamentals.md)
+- [Day 04 — Architecture: MVVM / MVI / Clean](docs/week-1/day-04-architecture.md)
+- [Day 05 — Modularization](docs/week-1/day-05-modularization.md)
+- [Day 06 — Jetpack Compose deep](docs/week-1/day-06-compose.md)
+- [Day 07 — KMP + Compose Multiplatform](docs/week-1/day-07-kmp.md)
+
+### Tuần 2 — Advanced
+- [Day 08 — Networking: Retrofit + OkHttp](docs/week-2/day-08-networking.md)
+- [Day 09 — Realtime: WebSocket + gRPC](docs/week-2/day-09-realtime.md)
+- [Day 10 — Database: Room + Realm + migrations](docs/week-2/day-10-database.md)
+- [Day 11 — Testing](docs/week-2/day-11-testing.md)
+- [Day 12 — Performance + Baseline Profile](docs/week-2/day-12-performance.md)
+- [Day 13 — Security](docs/week-2/day-13-security.md)
+- [Day 14 — AI coding tools + On-device AI](docs/week-2/day-14-ai.md)
+
+### Tuần 3 — Interview Practice
+- [Day 15 — DSA: Array / String / Hash](docs/week-3/day-15-dsa-array.md)
+- [Day 16 — DSA: Tree / Graph](docs/week-3/day-16-dsa-tree.md)
+- [Day 17 — DSA: DP / Sliding window / Heap](docs/week-3/day-17-dsa-dp.md)
+- [Day 18 — System Design: Chat (Grab Chat)](docs/week-3/day-18-sysdesign-chat.md)
+- [Day 19 — System Design: Ride-hailing + Payment](docs/week-3/day-19-sysdesign-ride.md)
+- [Day 20 — Mock full interview](docs/week-3/day-20-mock.md)
+- [Day 21 — Behavioral + Final review](docs/week-3/day-21-behavioral.md)
+
+### Tham khảo
+- [Interview Questions Bank](docs/references/interview-questions.md)
+- [System Design Framework](docs/references/system-design-framework.md)
+- [Behavioral STAR Stories](docs/references/behavioral-star.md)
+- [Resources (sách, repo, blog)](docs/references/resources.md)
+
+---
+
+## ⏱️ Thời biểu gợi ý hằng ngày (10h)
+
+| Khung giờ | Nội dung |
+|-----------|----------|
+| 07:00 – 09:00 | Lý thuyết (đọc docs, xem video) |
+| 09:00 – 09:15 | Nghỉ |
+| 09:15 – 12:00 | Code thực chiến |
+| 12:00 – 13:30 | Nghỉ trưa + đi bộ |
+| 13:30 – 16:30 | Code tiếp / bài tập sâu |
+| 16:30 – 17:00 | Nghỉ |
+| 17:00 – 19:00 | Flashcard, note, review |
+| 19:00 – 20:00 | Nghỉ ăn |
+| 20:00 – 21:30 | Mock mini / DSA warm-up / viết blog note |
+
+---
+
+## 🎯 Pass rate estimate
+
+| Baseline | Hoàn thành 3 tuần 10h/ngày → pass Grab Senior |
+|---|---|
+| Mid-level 3-4 năm | **40–55%** |
+| Strong mid 4-5 năm có production | **60–75%** |
+| Senior solid 5+ năm, rusty | **80–90%** |
+| Senior tương đương cty lớn | **85–95%** |
+
+> Xem chi tiết tại [00-overview.md](docs/00-overview.md).
+
+---
+
+## ✅ Cách dùng repo này
+
+1. Fork repo này về account của bạn
+2. Mở [progress-tracker.md](docs/03-progress-tracker.md) → tick box mỗi ngày hoàn thành
+3. Mỗi day file có 3 phần:
+   - **📚 Lý thuyết** (2-3h) — link đọc + video
+   - **💻 Code thực chiến** (4-5h) — bài tập có repo tham khảo
+   - **🧪 Bài tập đóng cửa** (1-2h) — tự trả lời không nhìn docs
+4. Commit note hằng ngày vào `notes/day-XX.md` của riêng bạn
+5. Cuối tuần: tự chấm điểm checklist tuần đó
+
+---
+
+## 📝 License
+
+MIT — free for personal use. Pull request welcome.
