@@ -18,25 +18,27 @@ Khi framed đúng, solo dev = **tech lead for 1-person team**.
 ## 📐 STAR Template
 
 ```
-S — Situation (30s)
-  [Company, year, product scale]
-  [Problem statement with impact]
+⏱️ TARGET TOTAL: 90 seconds (NOT 2-3 min). Verify report L7 fix.
+   Pv muốn ngắn-chặt-có-metrics. Dài hơn 90s → interviewer thiếu time hỏi follow-up.
 
-T — Task (15s)
+S — Situation (15s)
+  [Company, year, product scale — 1 câu]
+  [Problem với impact concrete]
+
+T — Task (10s)
   [MY specific role — không "we"]
-  [Why me (expertise? trust?)]
 
-A — Action (90s — longest)
-  [Decisions I made, with reasoning]
-  [How I collaborated — even if solo, cross-team counts]
-  [Specifics: tech stack, tools, process]
-  [Challenges encountered + how I overcame]
+A — Action (45s — longest, phần quan trọng nhất)
+  [2-3 decisions I made, với reasoning ngắn]
+  [Specifics: tech stack, process]
+  [1 challenge + how overcame]
 
-R — Result (45s)
+R — Result (20s)
   [Hard metrics: %, time, users, revenue]
-  [Learning (shows humility)]
-  [Impact on team/org (even indirect — docs, patterns reused)]
+  [1 câu learning (shows humility)]
 ```
+
+**Lưu ý:** 90s là pitch time. Interviewer sẽ follow-up thêm 1-2 min → tổng câu story ~3-4 min có tương tác.
 
 **Grab values mapping:**
 - **Heart** — care for users/team
@@ -311,6 +313,69 @@ R — Result (45s)
 - API contract + spec doc **reused for 2 subsequent features**
 - Weekly sync pattern **adopted as team standard**
 - **Reframe insight:** Though I "solo code" Android, I was the **hub of 5 teams**. Tech lead work ≠ managing people; it's enabling multiple teams to deliver coherently.
+
+---
+
+---
+
+### Story 9: Changed My Mind From Junior Input ⚠️ V2 FIX (Humility)
+**Values:** Humility (strongest), Honour (secondary)
+**Trigger:** "Tell me a time you were wrong", "when did a teammate change your mind", "how do you handle disagreement from a junior"
+
+**S (15s):** Năm 2024, tôi đang design migration RxJava → Coroutines cho module network (8 năm legacy code, 50+ class). Approved architecture: wrapper adapter layer để migrate dần. Junior dev mới join 3 tháng (team X) propose approach ngược — migrate "edge-first", bắt đầu từ leaf class, không adapter.
+
+**T (10s):** Lead migration, nhưng decision đã lock. Junior push back trong design review.
+
+**A (45s):**
+- Lúc đầu defend approach của tôi (adapter safer, incremental, rollback dễ).
+- Junior argue: adapter tạo tech debt layer lâu dài, migration "edge-first" rủi ro ngắn hạn cao nhưng codebase sạch sớm hơn 3 tháng.
+- Thay vì bác bỏ, tôi ask "show me a concrete example". Junior POC 2 class trong 1 ngày → clean hơn hẳn adapter version tôi đã sketch.
+- Tôi convene team review lại — present cả 2 approach, công khai nói "I changed my mind, junior's approach is better because X Y Z". Team vote adopt edge-first.
+- Mentor junior trong review: show git history của tôi qua 8 năm — 2 lần tôi chọn adapter trong tình huống tương tự và regret sau 1 năm.
+
+**R (20s):**
+- Migration hoàn thành trong 4 tháng (so với 7 tháng estimate ban đầu).
+- Zero regression bugs trong network layer post-migration.
+- Junior promote sau 6 tháng. Tôi học: "8 năm kinh nghiệm không auto-đúng. Fresh eyes often see pattern tôi miss vì familiarity."
+- **Reframe insight:** Humility is practical: tôi save team 3 tháng chỉ bằng listening + ask "show me".
+
+---
+
+### Story 10: Privacy / Security Ownership ⚠️ V2 FIX M9
+**Values:** Honour (strongest), Heart (secondary)
+**Trigger:** "Tell me about a security/privacy incident", "hard decision with integrity", "when did you push back on PM/stakeholder"
+
+**S (15s):** Năm 2023, PM request thêm analytics event track "user's phone number + current location" mỗi 30s khi app foreground — để improve ride matching ETA. Backend đã sẵn sàng; chỉ cần 2 ngày dev để ship.
+
+**T (10s):** Solo dev cho mobile layer. Yêu cầu reach tôi trước compliance review.
+
+**A (45s):**
+- Đầu tiên tôi ship thử trong feature branch, nhưng khi review Firebase payload, realize: phone number PII + location granularity = GDPR/Vietnam Data Protection Law violation nếu không consent + retention policy rõ.
+- Thay vì "ship rồi khi compliance phàn nàn thì fix" (easy path), tôi pause PR + viết 1-page risk memo: (1) legal exposure, (2) user trust nếu leak, (3) alternative — gửi lat/long coarse-grained + hash phone, không raw PII.
+- Push back với PM qua 30p sync — show precedent từ EU case where similar tracking cost fine $20M.
+- PM ban đầu frustrated (timeline impact), nhưng accept khi tôi propose Plan B ship trong 3 ngày (+1 ngày so với original) với coarse location + hashed ID.
+- Coordinate với legal/compliance team để formally review design — tạo precedent cho team future.
+
+**R (20s):**
+- Ship Plan B trong 3 ngày. ETA accuracy giảm 8% nhưng acceptable.
+- Compliance team sau đó dùng risk memo của tôi làm template cho các feature analytics khác.
+- 6 tháng sau, local DPA audit — team passed clean, Grab-tier issue không xảy ra.
+- **Reframe insight:** Solo dev doesn't mean "just code" — tôi acted as **privacy owner** vì không ai khác own vị trí đó. Honour = thừa nhận PM constraint nhưng không cave principle.
+
+---
+
+## 📊 Values Rebalance Check (V2 FIX H2)
+
+| Grab Value | Stories |
+|------------|---------|
+| **Heart** | Story 5 (Mentor via docs), Story 10 (privacy — care for users) |
+| **Hunger** | Story 1 (Tech decision), Story 3 (Learn fast), Story 6 (Impact), Story 8 (Cross-team) |
+| **Honour** | Story 1, Story 2 (Failed project), Story 4 (Push back), Story 10 (Privacy) |
+| **Humility** | Story 2 (Failed), Story 7 (Peer feedback), Story 9 (Changed mind from junior) |
+
+✅ Mỗi value có ≥ 2 stories. Humility được rebalance mạnh (verify report flag Humility là gate quyết định).
+
+**Pv tip:** Interviewer Grab (Head of People) hay dùng Humility làm **final filter**. Candidate tech strong + ego → thường bị reject. Story 9 + Story 2 là bộ đôi strong signal.
 
 ---
 

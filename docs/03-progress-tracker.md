@@ -4,7 +4,34 @@
 
 ---
 
-## 📅 Tuần 1 — Foundation (Days 1-7)
+## 🧭 Timeline updated (V2 — sau verify review)
+
+| Original | Updated v2 |
+|----------|-----------|
+| 21 days | **1 pre-day + 23 days** |
+| Day 06 Compose (1 day) | **Day 06a + 06b (2 days)** |
+| Day 07 KMP (1 day) | **Day 07 VoIP/Telecom + KMP compressed** |
+| Day 11 Testing | + **Day 11b Observability** |
+
+⚠️ **Timeline tightens:** 23 days nội dung vào 21 days schedule → cần nén 2 ngày:
+- Option A: Skip Day 15 Hard problems, dồn DSA → 1 ngày (Day 17 giữ Design DS, merge với Day 15 bài medium core)
+- Option B: Kéo lịch ra 24 ngày (1 pre + 23) — recommended
+- Option C: Skip Day 11b nếu không ưu tiên Firebase (không recommend)
+
+---
+
+## 📅 Day 00 (Pre-work, 2-3h — BẮT BUỘC trước Day 1) ⚠️ NEW
+
+### Day 00 — Grab Engineering Blog Pre-Read
+- [ ] Đọc 7 bài must-read Grab blog
+- [ ] Note 5 talking points per bài
+- [ ] Cheatsheet proper nouns in-print
+- [ ] Vẽ sequence diagram chat basic
+- [ ] Note commit
+
+---
+
+## 📅 Tuần 1 — Foundation (Days 1-7, giờ 8 slot gồm 06a+06b)
 
 ### Day 01 — Kotlin + Coroutines
 - [ ] Lý thuyết (07:00–10:00)
@@ -41,18 +68,26 @@
 - [ ] Checkpoint: convert 1 feature sang module riêng
 - [ ] Note commit
 
-### Day 06 — Compose (CRITICAL)
-- [ ] Lý thuyết
-- [ ] Code thực chiến
+### Day 06a — Compose Fundamentals (CRITICAL) ⚠️ V2 SPLIT
+- [ ] Lý thuyết: @Composable, state, side effects, Material 3
+- [ ] Code: chat screen basic với scroll + state
 - [ ] Bài tập đóng cửa
-- [ ] Checkpoint: build chat UI với Compose + preview + test
+- [ ] Checkpoint: 7/8 câu, chat screen chạy + preview
 - [ ] Note commit
 
-### Day 07 — KMP + Compose Multiplatform
-- [ ] Lý thuyết
-- [ ] Code thực chiến
+### Day 06b — Compose Advanced (CRITICAL) ⚠️ V2 SPLIT
+- [ ] Lý thuyết: phases, strong-skipping, Compose Compiler plugin, Navigation type-safe
+- [ ] Code: enable compiler metrics, migrate type-safe nav, shared element, accessibility
 - [ ] Bài tập đóng cửa
-- [ ] Checkpoint: hiểu expect/actual, share 1 logic iOS-Android
+- [ ] Checkpoint: metrics report chạy, TalkBack đi qua được UI
+- [ ] Note commit
+
+### Day 07 — VoIP + Telecom + Number-masking (+KMP) ⚠️ V2 REPLACE
+- [ ] Lý thuyết VoIP (CallsManager, WebRTC, FCM high-priority, number-masking)
+- [ ] Lý thuyết KMP compressed (4h)
+- [ ] Code: WebRTC sample analysis + CallStyle notification
+- [ ] Bài tập: sequence diagram number-masking
+- [ ] Checkpoint: 8/10 VoIP questions
 - [ ] Note commit
 
 ### 📝 Tuần 1 retrospective
@@ -95,6 +130,14 @@
 - [ ] Code thực chiến
 - [ ] Bài tập đóng cửa
 - [ ] Checkpoint: viết Room migration v1 → v2
+- [ ] Note commit
+
+### Day 11b — Observability + Release Engineering ⚠️ V2 NEW (6h, inserted)
+- [ ] Lý thuyết: Crashlytics, Perf, Remote Config, FCM, Vitals, Project Bonsai
+- [ ] Code: instrument demo app với Crashlytics custom keys
+- [ ] Code: Remote Config feature flag toggle
+- [ ] Bài tập đóng cửa
+- [ ] Checkpoint: 8/10 câu
 - [ ] Note commit
 
 ### Day 11 — Testing

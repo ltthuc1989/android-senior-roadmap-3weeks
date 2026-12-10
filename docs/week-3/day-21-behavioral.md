@@ -1,6 +1,7 @@
 # Day 21 — Behavioral + Final Review
 
-> **Thời lượng:** 10h (nghỉ sớm) | **Mục tiêu:** 8 STAR stories hoàn chỉnh, map to Grab values, reframe solo dev.
+> **Thời lượng:** 10h (nghỉ sớm) | **Mục tiêu:** 10 STAR stories hoàn chỉnh (8 + Humility 9 + Privacy 10), map to Grab values, reframe solo dev.
+> 🌙 **Nightly English block 21:00-21:30:** kể lại 3 STAR bằng English + record → nghe ngay → fix cadence. Xem [Day 15](day-15-dsa-array.md#-nightly-english-block-2100-2130--v2-fix-h12).
 
 ## 🎯 Grab Values (phải thuộc)
 

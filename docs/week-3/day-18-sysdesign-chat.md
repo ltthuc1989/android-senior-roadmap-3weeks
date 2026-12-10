@@ -2,6 +2,7 @@
 
 > **Thời lượng:** 10h | **Mục tiêu:** Design end-to-end chat system Grab-level, luyện lặp đi lặp lại.
 > ⚠️ Đây là case LIKELY hỏi vì Grab Senior Android role này về Interactive Communications.
+> 🌙 **Nightly English block 21:00-21:30:** trình bày toàn bộ system design bằng English, record. Xem [Day 15](day-15-dsa-array.md#-nightly-english-block-2100-2130--v2-fix-h12).
 
 ## 🎯 Framework 60p
 

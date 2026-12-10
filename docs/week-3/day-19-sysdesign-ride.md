@@ -1,6 +1,7 @@
 # Day 19 — System Design: Ride-hailing + Payment Flow
 
 > **Thời lượng:** 10h | **Mục tiêu:** 2 case design, 60p mỗi case + 30p follow-up.
+> 🌙 **Nightly English block 21:00-21:30:** nhắc lại — xem [Day 15](day-15-dsa-array.md#-nightly-english-block-2100-2130--v2-fix-h12).
 
 ---
 

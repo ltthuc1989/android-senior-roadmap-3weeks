@@ -78,45 +78,143 @@ class ChatWebSocket @Inject constructor(
 }
 ```
 
-### 3. Reconnect strategy (45p)
+### 3. Reconnect strategy — state machine với jitter (45p) ⚠️ V2 FIX
+
+⚠️ Verify report H4: version cũ dùng nested `collectLatest` + first retry no delay + no jitter + dangling sockets. Dưới đây là version đã fix.
+
 ```kotlin
+sealed interface ConnState {
+    data object Idle : ConnState
+    data class Connecting(val attempt: Int) : ConnState
+    data object Connected : ConnState
+    data class Backoff(val attempt: Int, val resumeAt: Long) : ConnState
+}
+
 class ReconnectingWebSocket(
     private val socket: ChatWebSocket,
     private val net: NetworkMonitor,
     private val scope: CoroutineScope,
+    private val baseDelayMs: Long = 1_000L,
+    private val maxDelayMs: Long = 30_000L,
 ) {
-    private var attempt = 0
-    private var reconnectJob: Job? = null
+    private val _state = MutableStateFlow<ConnState>(ConnState.Idle)
+    val state: StateFlow<ConnState> = _state.asStateFlow()
+
+    private var worker: Job? = null
 
     fun start() {
-        scope.launch {
+        worker?.cancel()
+        worker = scope.launch {
             net.isConnected.collectLatest { connected ->
-                if (connected) connectWithRetry()
-                else socket.disconnect()
-            }
-        }
-    }
-
-    private fun connectWithRetry() {
-        reconnectJob?.cancel()
-        reconnectJob = scope.launch {
-            socket.connectionState.collectLatest { state ->
-                when (state) {
-                    is ConnectionState.Disconnected, is ConnectionState.Error -> {
-                        val delayMs = minOf(1000L * (1 shl attempt), 30_000L)
-                        delay(delayMs)
-                        attempt++
-                        socket.connect()
-                    }
-                    is ConnectionState.Connected -> {
-                        attempt = 0
-                    }
+                // collectLatest: khi `connected` đổi, inner block CANCEL cũ,
+                // ensure không có socket dangling từ lần trước.
+                if (connected) runConnectLoop() else {
+                    socket.disconnect()
+                    _state.value = ConnState.Idle
                 }
             }
         }
     }
+
+    private suspend fun runConnectLoop() {
+        var attempt = 0
+        while (currentCoroutineContext().isActive) {
+            // 1) Pre-delay ở attempt > 0 (first attempt KHÔNG delay)
+            //    Tránh "first retry no backoff" bug cũ.
+            if (attempt > 0) {
+                val expo = minOf(baseDelayMs shl (attempt - 1), maxDelayMs)
+                val jitter = Random.nextLong(0, expo / 2 + 1)  // ±50% jitter
+                _state.value = ConnState.Backoff(attempt, System.currentTimeMillis() + expo + jitter)
+                delay(expo + jitter)
+            }
+
+            // 2) Cancel socket cũ (safety) rồi connect
+            socket.disconnect()
+            _state.value = ConnState.Connecting(attempt)
+            socket.connect()
+
+            // 3) Wait state change — single collect, không nested collectLatest
+            val outcome = socket.connectionState
+                .first { it is ConnectionState.Connected || it is ConnectionState.Error || it is ConnectionState.Disconnected }
+
+            when (outcome) {
+                is ConnectionState.Connected -> {
+                    attempt = 0  // reset
+                    _state.value = ConnState.Connected
+                    // Wait cho đến khi disconnect/error, rồi loop retry
+                    socket.connectionState.first { it !is ConnectionState.Connected }
+                }
+                else -> {
+                    attempt += 1  // chỉ tăng SAU khi attempt fail
+                }
+            }
+        }
+    }
+
+    fun stop() {
+        worker?.cancel()
+        socket.disconnect()
+        _state.value = ConnState.Idle
+    }
 }
 ```
+
+**Fixes applied:**
+- ✅ First attempt no delay (`if attempt > 0`)
+- ✅ Jitter `Random.nextLong(0, delay/2)` tránh thundering herd
+- ✅ `socket.disconnect()` TRƯỚC `socket.connect()` → không dangling
+- ✅ Single state machine, không nested `collectLatest` (chỉ 1 chỗ ở outer net.isConnected collect)
+- ✅ `attempt++` chỉ khi fail, không increment nhầm lúc đang backoff
+- ✅ `currentCoroutineContext().isActive` để exit loop khi scope cancel
+
+### 3b. Message ordering on reconnect — gap detection (30p) ⚠️ V2 FIX
+
+Trong real-time chat, reconnect có thể miss messages lúc socket down. Cần giải quyết:
+
+**Protocol:**
+
+1. Server gán **monotonic `seq`** cho mỗi message trong 1 conversation:
+   ```json
+   { "convId": "c1", "seq": 142, "eventId": "evt_abc", "text": "hi" }
+   ```
+2. Client lưu `lastSeq` per conversation (Room/DataStore).
+3. Khi message mới đến qua WS:
+   - Nếu `incoming.seq == lastSeq + 1` → apply thẳng, update `lastSeq`.
+   - Nếu `incoming.seq > lastSeq + 1` → **GAP** detected → gọi REST:
+     ```
+     GET /conversations/c1/messages?after=142&limit=200
+     ```
+     → merge missing messages → update `lastSeq`.
+   - Nếu `incoming.seq <= lastSeq` → duplicate → ignore (dùng `eventId` để dedupe chắc hơn).
+
+**Idempotent `eventId`:**
+- Mỗi message (cả inbound/outbound) có `eventId` UUID stable.
+- Server + client dedup bằng `eventId` → nếu WS retry hoặc REST resync overlap → không duplicate.
+
+**Code:**
+```kotlin
+suspend fun handleIncoming(msg: Message) {
+    val localLastSeq = msgDao.lastSeq(msg.convId) ?: 0
+    when {
+        msg.seq <= localLastSeq -> {
+            // duplicate — ignore
+        }
+        msg.seq == localLastSeq + 1 -> {
+            msgDao.upsert(msg)
+            msgDao.setLastSeq(msg.convId, msg.seq)
+        }
+        msg.seq > localLastSeq + 1 -> {
+            // GAP — pause live stream, resync
+            val missing = restApi.getMessages(msg.convId, afterSeq = localLastSeq, limit = 200)
+            msgDao.upsertAll(missing)
+            msgDao.upsert(msg)
+            msgDao.setLastSeq(msg.convId, msg.seq)
+        }
+    }
+}
+```
+
+> **Pv tip:** Đây là pattern Grab Message Center dùng. Tham chiếu [Day 00 Grab blog read](../week-0/day-00-grab-blog-reading.md) — proper nouns: `eventID`, `seq`, `ack-replay`, `SQS delay queue`.
 
 ### 4. Delivery guarantee (45p)
 

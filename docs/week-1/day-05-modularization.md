@@ -56,24 +56,47 @@
 
 ### 3. Version catalog (30p)
 
-`gradle/libs.versions.toml`:
+`gradle/libs.versions.toml` (⚠️ V2 FIX H7 — modernized 2026):
 ```toml
 [versions]
-kotlin = "2.0.0"
-compose-bom = "2024.09.00"
-hilt = "2.52"
+kotlin = "2.1.0"              # latest stable
+agp = "8.7.0"                 # Android Gradle Plugin
+compose-bom = "2026.01.00"
+hilt = "2.56"
+coroutines = "1.9.0"
+lifecycle = "2.9.0"
+navigation = "2.9.0"
+
+# SDK levels
+compile-sdk = "36"            # Android 16
+target-sdk = "36"
+min-sdk = "26"                # minSdk 26 bắt buộc nếu support VoIP (Day 07)
 
 [libraries]
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
 androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-core-telecom = { group = "androidx.core", name = "core-telecom", version = "1.0.0" }  # Day 07 VoIP
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version = "1.7.3" }
 
 [bundles]
 compose = ["androidx-compose-ui", "androidx-compose-material3"]
 
 [plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }  # tách riêng từ K2.0+
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 ```
+
+**Lưu ý về `minSdk = 26`:**
+- `androidx.core.telecom` (Day 07 VoIP) yêu cầu API 26+
+- Dưới API 26: fallback sang legacy `ConnectionService` boilerplate
+- Nếu target Grab Interactive Communications → nên pick minSdk 26.
 
 Usage:
 ```kotlin

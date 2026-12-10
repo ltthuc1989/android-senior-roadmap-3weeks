@@ -1,6 +1,7 @@
 # Day 20 — Full Mock Interview
 
-> **Thời lượng:** 10h | **Mục tiêu:** 3 mock rounds full, record + self-score.
+> **Thời lượng:** 10h | **Mục tiêu:** 2 mock solo + 1 Pramp với human, record + self-score.
+> 🌙 **Nightly English block 21:00-21:30:** review record Pramp session, note 5 lỗi English — xem [Day 15](day-15-dsa-array.md#-nightly-english-block-2100-2130--v2-fix-h12).
 
 ## 📋 Structure
 
@@ -15,7 +16,39 @@
 | 7. Your questions | 15p | For interviewer |
 | **Total** | **~3.5h** | per mock |
 
-Mỗi mock khoảng 3.5h → 2 full mocks + 1 compressed trong ngày.
+Mỗi mock khoảng 3.5h → ⚠️ **V2 FIX M7:** chỉ 2 full mocks + 1 **Pramp với HUMAN** (không phải solo mock 3). Mock solo liên tục fatigue → diminishing returns.
+
+### 🎨 Shared "canvas skeleton" cho system design (V2 FIX M8)
+
+Mọi mobile system design nên vẽ skeleton này trong 5 phút đầu — rồi fill details:
+
+```
+┌─────────────┐    ┌─────────────┐    ┌─────────────────────┐
+│   Clients   │←→ │  Edge/CDN   │←→ │  Gateway (TLS, Auth)│
+│ (Android/iOS)│    │  (static)   │    │  (API, WS, gRPC)    │
+└─────────────┘    └─────────────┘    └──────────┬──────────┘
+                                                  │
+                     ┌────────────────────────────┴────────┐
+                     │                                      │
+              ┌──────▼──────┐                       ┌──────▼──────┐
+              │  Services   │                       │  Push gateway│
+              │  (chat, ...)│                       │  (FCM/APNs) │
+              └──────┬──────┘                       └─────────────┘
+                     │
+      ┌──────────────┼──────────────┐
+      │              │              │
+┌─────▼─────┐  ┌────▼────┐  ┌─────▼─────┐
+│ Hot storage│  │  Cache  │  │ Cold stor.│
+│ (DynamoDB) │  │ (Redis) │  │  (S3/BQ)  │
+└───────────┘  └─────────┘  └───────────┘
+                     │
+              ┌──────▼──────┐
+              │  Analytics  │
+              │  (Kafka, DW)│
+              └─────────────┘
+```
+
+Khi trình bày, đi theo order: **Clients → Edge → Gateway → Services → Storage (hot/cache/cold) → Push → Analytics**. Mỗi box 1-2 câu, không skip.
 
 ## 🎯 Mock 1 (sáng, 9h-12h30)
 
@@ -71,11 +104,22 @@ Random pick:
 ### System design
 Case khác mock 1
 
-## 🎯 Mock 3 (tối, 19h30-21h — compressed)
+## 🎯 Mock 3 — PRAMP với HUMAN (tối, 19h30-21h) ⚠️ V2 FIX M7
 
-### Behavioral: 1 câu
-### Coding: 1 bài easy warm-up (nếu burn-out)
-### System design: lại Grab Chat với tempo nhanh
+**Lý do swap:** 3 mock solo trong 1 ngày → fatigue. 2 solo + 1 **real human** feedback → signal cao hơn.
+
+### Setup
+- Đăng ký [Pramp](https://www.pramp.com) hoặc [interviewing.io](https://interviewing.io) (free)
+- Pick "Data Structures / Algorithms" hoặc "System Design"
+- Match với partner random (full stack / backend / mobile dev khác)
+
+### Recording review (sau session)
+- Pramp cho phép record → tải về
+- Nghe lại:
+  - Có pause rõ ở clarify step không?
+  - "Think aloud" đủ không?
+  - Interviewer confused chỗ nào → đó là tín hiệu bạn skip step
+  - Grammar tiếng Anh — note 3 lỗi sửa cho pv thật
 
 ## 📝 Review (21h-22h)
 

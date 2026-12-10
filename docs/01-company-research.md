@@ -6,6 +6,20 @@
 - **Senior Android Engineer** — HCMC, CMC Creative Space, Tân Thuận (on-site)
 - Product: **Interactive Communications** — real-time chat, VoIP, number masking
 
+### 🗣️ Ngôn ngữ phỏng vấn (V2 FIX M10)
+
+| Round | Ngôn ngữ chính |
+|-------|----------------|
+| Recruiter screen | Tiếng Việt OK (recruiter người Việt) |
+| Hiring manager | Mix Vietnamese + English, thường manager SG hoặc bilingual VN |
+| Technical phone screen | **English** (interviewer có thể từ SG/India/PH) |
+| Onsite coding | **English** |
+| System design | **English** |
+| Android deep dive | **English** (hoặc Vietnamese nếu interviewer VN) |
+| Behavioral | **English** (committee review cross-region) |
+
+**Takeaway:** Chuẩn bị English cho technical rounds; recruiter + hiring manager có thể switch VN khi cần. Nightly English block Day 15-21 là critical.
+
 ### Yêu cầu kỹ thuật
 | Nhóm | Chi tiết |
 |------|----------|

@@ -46,11 +46,48 @@ Solo dev KHÔNG phải điểm fail nếu biết **frame lại** câu chuyện:
 
 ---
 
-## 📊 Pass rate estimate
+## 📊 Pass rate estimate (⚠️ updated V2 sau verify report)
+
+### Honest numbers (after senior-dev verify review)
+
+**Verify report concluded original 65-80% was optimistic by 15-20 pts** vì bỏ sót:
+- VoIP/WebRTC/number-masking (CHÍNH LÀ product của team đang tuyển)
+- Compose 1-day cho zero-exp dev là bất khả thi
+- Thiếu Firebase/observability/release engineering (Grab signature topic)
+
+### V1 (roadmap gốc) — tỉ lệ pass
+| Scenario | Grab | Backup (MoMo/Be/Ahamove) |
+|----------|------|---------------------------|
+| Hoàn thành v1 | **48-55%** | 70-75% |
+| Bỏ qua Compose | 25-35% | 50-60% |
+| Không ôn | 15-20% | 20-30% |
+
+### V2 (roadmap đã fix — current version)
+| Scenario | Grab | Backup |
+|----------|------|--------|
+| **Hoàn thành v2 nghiêm túc 10h/ngày × 3 tuần** | **70%** | **85%** |
+| + apply song song 3 cty backup | **~80%** (ít nhất 1 offer tier 1-2) | |
+
+**Fixes v2 đã apply (từ verify report):**
+1. ✅ Day 00 — Grab blog pre-read (proper nouns, Hermes/Message Center/Project Bonsai)
+2. ✅ Day 06 split → 06a (fundamentals) + 06b (advanced strong-skipping, Compose Compiler plugin)
+3. ✅ Day 07 — VoIP/Telecom/Number-masking (6h) + KMP compressed (4h)
+4. ✅ Day 11b — Observability + Release Engineering (6h)
+5. ✅ Day 09 WebSocket rewrite (state machine, jitter, no dangling)
+6. ✅ Day 09 message ordering + idempotent eventID
+7. ✅ Day 12 Compose Compiler Gradle plugin (không freeCompilerArgs)
+8. ✅ Day 05 version catalog modernize (Kotlin 2.1, BOM 2026, SDK 36)
+9. ✅ DSA swap: Meeting Rooms II, K Closest Points, LRCR, Trie, Course Schedule II
+10. ✅ Day 17 convert DP → Design DS (Hit Counter, TimeMap, Logger)
+11. ✅ Behavioral add Humility Story 9 + Privacy Story 10
+12. ✅ Day 20: Pramp với human + canvas skeleton
+13. ✅ Nightly English block Day 15-21
+
+### Original scenario (kept for reference)
 
 | Scenario | Pass rate |
 |----------|-----------|
-| **Hoàn thành roadmap 3 tuần ĐÚNG focus (Compose heavy)** | **65–80%** |
+| **Hoàn thành roadmap 3 tuần ĐÚNG focus (Compose heavy)** | **~70% (v2)** |
 | Hoàn thành 3 tuần nhưng bỏ qua Compose, chỉ ôn nền cũ | **35–45%** |
 | Hoàn thành 3 tuần + apply song song MoMo/Zalo để có buffer | **80–90%** cho ít nhất 1 offer |
 | Chỉ ôn 2 tuần (compressed) | **50–60%** |

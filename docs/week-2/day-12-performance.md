@@ -100,20 +100,100 @@ class StartupBenchmark {
 - Causes: heavy work on Main, layout thrashing, allocation garbage.
 - Tool: Android Studio Profiler → System Trace, or `adb shell dumpsys gfxinfo`.
 
-### 5. Compose recomposition overhead (45p)
-```bash
-# Add to build.gradle
-kotlinOptions {
-    freeCompilerArgs += listOf(
-        "-P", "plugin:androidx.compose.compiler.plugins.kotlin:reportsDestination=${project.buildDir.absolutePath}/compose_metrics",
-        "-P", "plugin:androidx.compose.compiler.plugins.kotlin:metricsDestination=${project.buildDir.absolutePath}/compose_metrics"
-    )
+### 5. Compose recomposition overhead — modern setup (45p) ⚠️ V2 FIX
+
+⚠️ **Verify report H6:** `kotlinOptions.freeCompilerArgs` snippet đã **DEPRECATED** từ Kotlin 2.0+. Compose Compiler tách thành Gradle plugin riêng.
+
+**Setup chuẩn 2024-2026:**
+
+```kotlin
+// settings.gradle.kts
+// (không cần gì thêm nếu dùng version catalog)
+
+// libs.versions.toml
+[versions]
+kotlin = "2.1.0"
+compose-bom = "2026.01.00"
+
+[plugins]
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+```
+
+```kotlin
+// module build.gradle.kts
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)  // ← plugin tách riêng
+}
+
+composeCompiler {
+    reportsDestination = layout.buildDirectory.dir("compose_compiler")
+    // metricsDestination tương tự
+    stabilityConfigurationFile =
+        rootProject.layout.projectDirectory.file("stability_config.conf")
 }
 ```
 
-Output shows:
-- Composable: skippable? restartable? stable params?
-- Unstable params → fix với `@Stable`/`@Immutable`
+```
+# stability_config.conf (3rd-party unstable type bạn biết thực ra stable)
+java.time.LocalDateTime
+com.squareup.moshi.JsonAdapter
+```
+
+**Output sau build release:**
+- `build/compose_compiler/*-composables.txt` — function skippable/restartable
+- `build/compose_compiler/*-classes.txt` — class stable/unstable
+- `*-composables.csv`, `*-classes.csv` — bulk analyze với sheet
+
+**Interpret:**
+- `skippable fun ChatScreen` → tốt
+- `unstable class ChatUiState` → check field nào unstable
+- Dưới **strong-skipping** (Kotlin 2.0.20+, default) → đa số `List<T>` giờ **skippable** nếu `equals` true → đừng reflex `@Immutable`.
+
+### 5b. Layout Inspector recomposition count (20p) ⚠️ V2 FIX
+
+Android Studio → View → Tool Windows → **Layout Inspector** → kết nối app running.
+
+- Panel bên phải có **"Recomposition counts"**: số lần composable recompose + skip count.
+- "Reset" button để clear và observe specific interaction.
+- Combine với Compose Compiler metrics → thấy `ChatScreen recomposed 47 times for 10 messages received` → ăn perf.
+
+### 5c. Project Bonsai — APK size at scale (15p) ⚠️ V2 FIX
+
+Grab signature topic (xem [Day 00](../week-0/day-00-grab-blog-reading.md) + [Day 11b](day-11b-observability.md)).
+
+Quick wins trong Day 12:
+- `isShrinkResources = true` + `isMinifyEnabled = true` (R8)
+- Native lib: `abiFilters += "arm64-v8a"` (bỏ x86)
+- WebP conversion batch: `cwebp -q 85 input.png -o output.webp`
+- Audit `build/outputs/mapping/release/resources.txt` tìm unused resource
+
+```kotlin
+android {
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    packaging {
+        resources.excludes += listOf("META-INF/*.kotlin_module", "META-INF/DEPENDENCIES")
+    }
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a")
+            isUniversalApk = false
+        }
+    }
+}
+```
+
+**TLRU cache reference (Grab blog):** memory cache với TTL per entry → không bị thrash khi stream lớn. Xem Day 00 cheatsheet.
 
 ### 6. R8 / ProGuard (30p)
 ```proguard

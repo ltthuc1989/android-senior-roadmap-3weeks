@@ -2,6 +2,22 @@
 
 > **Thời lượng:** 10h | **Mục tiêu:** Giải 10 bài Medium, master pattern array/string/hash/sliding window.
 
+## 🌙 Nightly English block (21:00–21:30) ⚠️ V2 FIX H12
+
+**Áp dụng cho Day 15 → Day 21:** sau giờ nội dung chính, dành 30p mỗi tối để:
+
+1. Pick 1 câu đã làm hôm nay (coding hoặc system design)
+2. **Nói to lại toàn bộ bằng English** — clarify → brute force → optimize → code → test
+3. Record (voice memo trên phone)
+4. Sáng hôm sau nghe lại 10p — note 3 fluency issues (từ vựng kẹt, grammar lỗi, pause kỳ lạ)
+
+**Vì sao:** Grab pv technical rounds **bằng English**. Thinking aloud bằng ngôn ngữ thứ 2 tốn 30% CPU → luyện cadence trước.
+
+**Từ vựng chuẩn bị:**
+- `clarify`, `trade-off`, `edge case`, `complexity`, `asymptotic`
+- `walk through`, `trace through`, `step through`
+- `let me think about that`, `one thing to note`, `going back to your earlier question`
+
 ## 🎯 Patterns core
 
 | Pattern | Dấu hiệu | Technique |
@@ -88,6 +104,42 @@ get(2) → -1
 ```
 **Pattern:** HashMap + Doubly Linked List (or LinkedHashMap)
 **Hint:** Kotlin: `object : LinkedHashMap<Int,Int>(cap, 0.75f, true) { removeEldestEntry(...) = size > cap }`
+
+---
+
+## ⚠️ V2 FIX M5 — Add Grab-tagged staples
+
+### 11. Longest Repeating Character Replacement (#424) — Medium
+```
+Input: s = "AABABBA", k = 1 → Output: 4 ("AABA" or "ABBA")
+```
+**Pattern:** Sliding window + max freq tracking
+**Hint:** window valid khi `(windowLen - maxFreq) <= k` → shrink nếu không
+
+### 12. Valid Anagram (#242) — Easy warm-up
+```
+Input: s = "anagram", t = "nagaram" → true
+```
+**Pattern:** Count array (26) hoặc HashMap
+**Hint:** Nếu Unicode → HashMap; nếu ASCII lowercase → int[26]
+
+### 13. Meeting Rooms II (#253) — Medium (common Grab)
+```
+Input: [[0,30],[5,10],[15,20]] → Output: 2 rooms
+```
+**Pattern:** Sort by start + min-heap of end times
+**Hint:** Alternative — 2 sorted arrays (starts + ends), 2-pointer sweep
+**Grab context:** driver matching, ride overlap
+
+### 14. K Closest Points to Origin (#973) — Medium (common Grab)
+```
+Input: [[1,3],[-2,2],[5,8],[0,1]], k=2 → Output: [[-2,2],[0,1]]
+```
+**Pattern:** Max-heap of size K (O(n log k)) hoặc QuickSelect (O(n) avg)
+**Hint:** Max-heap compare by `-distance` — khi size > k pop largest
+**Grab context:** nearest driver search
+
+> **Timing note:** Day 15 giờ có 14 bài → nếu không đủ, SKIP bài 4 (Longest Palindromic — rare ở Grab) và bài 9 (Minimum Window — Hard).
 
 ## 📝 Template giải + nói to
 

@@ -1,7 +1,29 @@
 # Android Senior — 3 Weeks Interview Prep Roadmap
 
 > Nhắm **Senior Android Engineer** tại Grab Vietnam, cũng áp dụng cho MoMo / Zalo / Be / Ahamove / Shopee và các cty senior mobile khác.
-> **Volume:** 3 tuần × 10h/ngày = **210 giờ**.
+> **Volume:** 3 tuần × 10h/ngày = **210 giờ**. Roadmap đã qua **v2 refresh** sau senior-dev verify review.
+
+**📌 Changelog v2 (sau verify report):**
+- ➕ Day 00 Grab blog pre-read (proper nouns: Hermes, Message Center, Project Bonsai)
+- ✂️ Day 06 Compose split → 06a + 06b (vì zero-exp Compose không thể cram 1 ngày)
+- 🔄 Day 07 KMP → VoIP/Telecom/Number-masking (vì đây CHÍNH LÀ product Grab Interactive Communications)
+- ➕ Day 11b Observability + Release Engineering (Grab signature topic)
+- 🐛 Day 09 WebSocket rewrite + message ordering fix
+- 🛠️ Day 12 Compose Compiler Gradle plugin (không freeCompilerArgs)
+- ♻️ Day 05 version catalog modernize (Kotlin 2.1, BOM 2026, SDK 36)
+- 🧩 DSA swap: Meeting Rooms II, K Closest, LRCR, Trie, Course Schedule II; Day 17 → Design DS
+- 📝 Behavioral: +2 stories (Humility, Privacy), 90s target
+- 🎤 Day 20: Pramp với human + canvas skeleton
+- 🌙 Nightly English block Day 15-21
+
+**📊 Pass rate (v2, honest):**
+- Grab: **~70%** nếu hoàn thành đầy đủ (v1 chỉ 48-55%)
+- Backup (MoMo/Be/Ahamove/Zalo): **~85%**
+- Apply song song 3-4 cty: **~80% có ≥1 offer**
+
+Chi tiết: [verify-report-v1.md](docs/references/verify-report-v1.md) + [00-overview.md](docs/00-overview.md).
+
+---
 
 ---
 
@@ -23,21 +45,26 @@
 - [02 — AI requirements cho senior mobile](docs/02-ai-requirements.md)
 - [03 — Progress tracker](docs/03-progress-tracker.md)
 
+### Pre-work (2-3h, bắt buộc trước Day 01)
+- [Day 00 — Grab Engineering Blog Pre-Read](docs/week-0/day-00-grab-blog-reading.md) ⚠️ **NEW**
+
 ### Tuần 1 — Foundation
 - [Day 01 — Kotlin + Coroutines](docs/week-1/day-01-kotlin-coroutines.md)
 - [Day 02 — Flow + Concurrency patterns](docs/week-1/day-02-flow-concurrency.md)
 - [Day 03 — Android fundamentals + Process/Memory](docs/week-1/day-03-android-fundamentals.md)
 - [Day 04 — Architecture: MVVM / MVI / Clean](docs/week-1/day-04-architecture.md)
 - [Day 05 — Modularization](docs/week-1/day-05-modularization.md)
-- [Day 06 — Jetpack Compose deep](docs/week-1/day-06-compose.md)
-- [Day 07 — KMP + Compose Multiplatform](docs/week-1/day-07-kmp.md)
+- [Day 06a — Compose Fundamentals](docs/week-1/day-06a-compose-fundamentals.md) ⚠️ **SPLIT**
+- [Day 06b — Compose Advanced (strong-skipping, Navigation type-safe)](docs/week-1/day-06b-compose-advanced.md) ⚠️ **NEW**
+- [Day 07 — VoIP + Telecom + Number-masking (+ KMP awareness)](docs/week-1/day-07-voip-telecom.md) ⚠️ **REPLACED**
 
 ### Tuần 2 — Advanced
 - [Day 08 — Networking: Retrofit + OkHttp](docs/week-2/day-08-networking.md)
-- [Day 09 — Realtime: WebSocket + gRPC](docs/week-2/day-09-realtime.md)
+- [Day 09 — Realtime: WebSocket + gRPC](docs/week-2/day-09-realtime.md) ⚠️ **WebSocket rewrite v2**
 - [Day 10 — Database: Room + Realm + migrations](docs/week-2/day-10-database.md)
 - [Day 11 — Testing](docs/week-2/day-11-testing.md)
-- [Day 12 — Performance + Baseline Profile](docs/week-2/day-12-performance.md)
+- [Day 11b — Observability + Release Engineering](docs/week-2/day-11b-observability.md) ⚠️ **NEW**
+- [Day 12 — Performance + Baseline Profile](docs/week-2/day-12-performance.md) ⚠️ **Compose Compiler plugin v2**
 - [Day 13 — Security](docs/week-2/day-13-security.md)
 - [Day 14 — AI coding tools + On-device AI](docs/week-2/day-14-ai.md)
 
