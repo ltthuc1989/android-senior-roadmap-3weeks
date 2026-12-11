@@ -85,6 +85,20 @@ Chi tiết: [verify-report-v1.md](docs/references/verify-report-v1.md) + [00-ove
 
 ---
 
+## 🤖 AI Mastery Track (7 ngày × 3h, parallel)
+
+> Cạnh tranh VN 2026: Senior Android **phải mạnh AI tools**. 7 ngày × 3h song song với Grab roadmap → +20-30% pv Grab, differentiator vs mid-level.
+
+- [Overview](docs/ai-mastery/README.md) — 7-day pacing, deliverables, checkpoint pv
+- **📌 PRE-READ:** [Grab AI Context](docs/ai-mastery/grab-ai-context.md) — GrabGPT, LLM-Kit, Cursor 98%, fixed-effects regression. Must-know for pv.
+- **Tuần tool + workflow:** [A01 Claude Code](docs/ai-mastery/day-a01-claude-code.md) · [A02 Cursor](docs/ai-mastery/day-a02-cursor.md) · [A03 Copilot + compare](docs/ai-mastery/day-a03-copilot-compare.md) · [A04 Prompt engineering](docs/ai-mastery/day-a04-prompts.md) · [A05 Spec-driven](docs/ai-mastery/day-a05-spec-driven.md) · [A06 Multi-agent](docs/ai-mastery/day-a06-multi-agent.md) · [A07 MCP + skills](docs/ai-mastery/day-a07-mcp.md)
+- **Projects + product AI:** [A08 Build feature](docs/ai-mastery/day-a08-build-feature.md) · [A09 XML→Compose migration](docs/ai-mastery/day-a09-migrate.md) · [A10 AI code review](docs/ai-mastery/day-a10-review.md) · [A11 Debug](docs/ai-mastery/day-a11-debug.md) · [A12 LLM API integration](docs/ai-mastery/day-a12-llm-api.md) · [A13 On-device Gemini Nano](docs/ai-mastery/day-a13-on-device.md) · [A14 Portfolio](docs/ai-mastery/day-a14-portfolio.md)
+- **References:** [Prompts library (40+ prompts)](docs/ai-mastery/prompts-library.md) · [AI Anti-patterns](docs/ai-mastery/anti-patterns.md)
+
+**Pass rate impact:** Grab Senior **~70% → ~80%** khi có portfolio AI tốt (từ Day A08, A14).
+
+---
+
 ## ⏱️ Thời biểu gợi ý hằng ngày (10h)
 
 | Khung giờ | Nội dung |
