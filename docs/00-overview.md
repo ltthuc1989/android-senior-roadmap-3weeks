@@ -1,5 +1,7 @@
 # 00 — Tổng quan & Đánh giá pass rate
 
+> ⚠️ **Honest disclaimer về pass rate:** Các con số % pass trong tài liệu này (~70% target Grab, ~85% backup companies) là **ước lượng dựa trên BigTech senior Android interview pattern**, KHÔNG phải số liệu thực tế từ Grab VN. Grab không public pass rate, Blind/Glassdoor VN có rất ít data points. Dùng con số để **so sánh tương đối** giữa roadmap tuân thủ vs không, đừng tin tuyệt đối. Thực tế pass phụ thuộc candidate bar interviewer, team hiring urgency, fit cultural — những yếu tố roadmap không điều khiển được.
+
 ## 🎯 Mục tiêu
 
 Chuẩn bị phỏng vấn **Senior Android Engineer** tại **Grab Vietnam** (và các cty tương đương: MoMo, Zalo, Be, Ahamove, Shopee, Techcombank) trong **3 tuần × 10h/ngày**.

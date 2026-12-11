@@ -338,7 +338,7 @@ Budget: 3 weeks × 10 h/day = 210 h.
 - **Fix:** update to "Compose Multiplatform for iOS went stable in 1.8.0, May 2025."
 
 #### L6. Day 01 Dispatchers.IO default pool size claim
-- **Location:** `references/interview-questions.md:13` — "Dispatchers.IO default pool size? → 64".
+- **Location:** `references/interview-questions/01-kotlin-coroutines.md` (Q003 Dispatchers) — note: superseded by v6 interview-questions split; original file was `references/interview-questions.md:13` claiming "Dispatchers.IO default pool size → 64".
 - **Clarify:** actually `max(64, #cores)` — on an 8-core device it's 64; on a 128-core server it's 128. Senior must avoid stating a constant.
 
 #### L7. Day 21 "8 STAR stories, 2-3 minutes each" — should be 90s target

@@ -78,7 +78,7 @@ Chi tiết: [verify-report-v1.md](docs/references/verify-report-v1.md) + [00-ove
 - [Day 21 — Behavioral + Final review](docs/week-3/day-21-behavioral.md)
 
 ### Tham khảo
-- [Interview Questions Bank](docs/references/interview-questions.md)
+- [Interview Questions Bank](docs/references/interview-questions/README.md) — 120 Q&A bilingual + 5 live-coding + 3 code review + 10 CV drill + 15 reverse interview
 - [System Design Framework](docs/references/system-design-framework.md)
 - [Behavioral STAR Stories](docs/references/behavioral-star.md)
 - [Resources (sách, repo, blog)](docs/references/resources.md)

@@ -191,3 +191,11 @@ override fun onViewCreated(view: View, saved: Bundle?) {
 - [WorkManager guide](https://developer.android.com/develop/background-work/background-tasks/persistent)
 - [LeakCanary](https://square.github.io/leakcanary/)
 - [Predictive back](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [Android Core — 03-android-core.md](../references/interview-questions/03-android-core.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)

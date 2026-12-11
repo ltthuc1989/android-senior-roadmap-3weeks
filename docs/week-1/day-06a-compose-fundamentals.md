@@ -328,3 +328,11 @@ Setup `MyAppTheme` với dynamic color + dark mode. Test trên API 31 (dynamic c
 - [Compose stability explained](https://developer.android.com/develop/ui/compose/performance/stability)
 - [Thinking in Compose](https://developer.android.com/develop/ui/compose/mental-model)
 - [Jetpack Compose samples](https://github.com/android/compose-samples)
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [Jetpack Compose — 05-compose.md](../references/interview-questions/05-compose.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)

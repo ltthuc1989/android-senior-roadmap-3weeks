@@ -237,3 +237,11 @@ Vẽ architecture flow:
 - [Hilt guide](https://developer.android.com/training/dependency-injection/hilt-android)
 - [Clean Architecture — Uncle Bob](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
 - [Grab Engineering blog](https://engineering.grab.com)
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [Architecture — 04-architecture.md](../references/interview-questions/04-architecture.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)

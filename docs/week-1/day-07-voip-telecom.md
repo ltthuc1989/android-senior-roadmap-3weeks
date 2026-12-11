@@ -474,3 +474,12 @@ Viết 1 Activity full-screen incoming call + CallStyle notification. Test:
 - [Kotlin Multiplatform docs](https://kotlinlang.org/docs/multiplatform.html)
 - [KMP Wizard](https://kmp.jetbrains.com/)
 - [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/)
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [Grab VoIP & WebRTC — 14-grab-voip-webrtc.md](../references/interview-questions/14-grab-voip-webrtc.md)
+- [Grab Number Masking — 16-grab-number-masking.md](../references/interview-questions/16-grab-number-masking.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)

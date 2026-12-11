@@ -183,3 +183,11 @@ fun `debounce search query`() = runTest {
 - [StateFlow vs SharedFlow — Android dev blog](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow)
 - [Turbine testing library](https://github.com/cashapp/turbine)
 - [Migrate LiveData → Flow codelab](https://developer.android.com/codelabs/advanced-kotlin-coroutines)
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [Flow & StateFlow — 02-flow-stateflow.md](../references/interview-questions/02-flow-stateflow.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)

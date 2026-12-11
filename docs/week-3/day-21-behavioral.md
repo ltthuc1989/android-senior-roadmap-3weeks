@@ -210,3 +210,13 @@ R — Result (45s)
 - [Grab culture & values](https://www.grab.careers/en/about)
 - [STAR method guide](https://www.themuse.com/advice/star-interview-method)
 - [Behavioral questions bank](https://github.com/viraptor/reverse-interview)
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [Behavioral Q&A — 13-behavioral.md](../references/interview-questions/13-behavioral.md)
+- [CV deep-dive drill — 19-cv-deepdive-drill.md](../references/interview-questions/19-cv-deepdive-drill.md)
+- [Reverse interview — 20-reverse-interview.md](../references/interview-questions/20-reverse-interview.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)

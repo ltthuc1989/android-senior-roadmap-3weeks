@@ -316,3 +316,11 @@ Signature topic Grab Engineering blog.
 - [App Bundle + Play Feature Delivery](https://developer.android.com/guide/playcore/feature-delivery)
 - [Shrink, obfuscate R8](https://developer.android.com/build/shrink-code)
 - Grab blog: "App Stability at scale", "Project Bonsai" — xem Day 00
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [Performance — 09-performance.md](../references/interview-questions/09-performance.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)

@@ -281,3 +281,12 @@ Câu hỏi follow-up interviewer hay hỏi:
 - [System design primer — chat](https://github.com/donnemartin/system-design-primer#designing-a-messaging-service)
 - [WhatsApp architecture video](https://www.youtube.com/results?search_query=whatsapp+architecture)
 - [Alex Xu — System Design Vol 2 — Chat chapter](https://www.amazon.com/System-Design-Interview-Insiders-Second/dp/1736049119)
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [System Design (generic) — 11-system-design.md](../references/interview-questions/11-system-design.md)
+- [Grab Chat & Real-Time — 15-grab-chat-realtime.md](../references/interview-questions/15-grab-chat-realtime.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)

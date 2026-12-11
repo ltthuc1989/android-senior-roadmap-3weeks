@@ -171,3 +171,11 @@ Nếu < 5/8 → bổ sung 1 ngày Kotlin trước khi qua Flow.
 - [Android dev — Coroutines on Android](https://developer.android.com/kotlin/coroutines)
 - [KotlinConf — Structured Concurrency](https://www.youtube.com/watch?v=Mj5P47F6nJg)
 - [android-interview-questions — Coroutines section](https://github.com/cvivek07/android-interview-questions)
+
+---
+
+## 📝 Interview questions về chủ đề này
+
+- [Kotlin & Coroutines — 01-kotlin-coroutines.md](../references/interview-questions/01-kotlin-coroutines.md)
+
+(Xem [index đầy đủ](../references/interview-questions/README.md) — 120 Q&A bilingual + 33 bài thực hành pv)
