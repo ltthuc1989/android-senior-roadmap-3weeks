@@ -2,6 +2,18 @@
 
 > **Mục tiêu:** Trong 7 ngày (3h/ngày, 2 topics/ngày, chạy **song song** Grab roadmap), thành thạo AI dev tools + product AI integration đủ để **cạnh tranh tại VN 2026** — nơi mọi Senior Android đều đang dùng Copilot/Cursor/Claude Code.
 
+---
+
+## 🎓 Workflow-Building Curriculum
+
+**Khác biệt với rest of AI Mastery:** Phần còn lại dạy bạn **dùng** AI tools. Curriculum này dạy bạn **tự xây workflow** cho bất kỳ mục tiêu dev nào — systematic, 8 module, step-by-step, có case studies + capstone portfolio.
+
+→ Vào **[workflow-building/README.md](workflow-building/README.md)**
+
+**Khi nào dùng:** Sau khi làm Day A01-A07 (biết Claude Code + MCP cơ bản), hoặc song song nếu đã quen tools.
+
+---
+
 > **📌 ĐỌC TRƯỚC DAY 1:** [grab-ai-context.md](grab-ai-context.md) — Grab AI stack (GrabGPT, LLM-Kit, Cursor 98% adoption, fixed-effects regression). 30 phút, must-know cho pv.
 
 ## 🎯 Tại sao phải mạnh mảng AI?
