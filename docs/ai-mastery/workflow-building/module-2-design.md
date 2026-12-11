@@ -434,6 +434,8 @@ Per workflow invocation:
 
 ### Implementation via PostToolUse hook
 
+Hooks receive **JSON on stdin**, not env vars. Reference the implementation in [module-3-implement.md § 3.4](module-3-implement.md).
+
 ```json
 // .claude/settings.json
 {
@@ -442,17 +444,27 @@ Per workflow invocation:
       "matcher": ".*",
       "hooks": [{
         "type": "command",
-        "command": "echo $(date -u +%FT%TZ) $CLAUDE_TOOL_NAME >> .claude/log/tool-calls.jsonl"
+        "command": ".claude/hooks/log-tool-call.sh"
       }]
     }],
     "Stop": [{
       "hooks": [{
         "type": "command",
-        "command": "jq -n --arg t \"$CLAUDE_TOOL_COUNT\" --arg d \"$CLAUDE_DURATION_S\" '{session_end: now|todate, tools: $t, duration_s: $d}' >> .claude/log/sessions.jsonl"
+        "command": ".claude/hooks/log-session-end.sh"
       }]
     }]
   }
 }
+```
+
+Script reads stdin JSON and appends enriched record:
+```bash
+# .claude/hooks/log-tool-call.sh
+#!/bin/bash
+input=$(cat)
+mkdir -p .claude/log
+echo "$input" | jq -c --arg ts "$(date -u +%FT%TZ)" '. + {ts: $ts}' \
+  >> .claude/log/tool-calls.jsonl
 ```
 
 ### Metrics file schema

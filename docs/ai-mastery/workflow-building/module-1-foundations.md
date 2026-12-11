@@ -155,8 +155,9 @@ Trong Android project của bạn, list 5 recurring tasks. Mỗi task map vào 1
 ### What
 **MCP** (Model Context Protocol) là spec cho phép AI gọi tool bên ngoài (database, API, filesystem) một cách tiêu chuẩn.
 
-- Spec version hiện tại: **2026-07-28** (stateless, OAuth 2.0)
-- Ecosystem: **9,400+ servers** đã publish (per Anthropic survey)
+- Spec revision: xem hiện hành tại https://modelcontextprotocol.io/specification. Spec evolves; dates in version strings are the revision identifier.
+- **Session lifecycle** (quan trọng — MCP KHÔNG stateless): `initialize` → capability negotiation → tool calls + resource reads + notifications → `shutdown`. Client/server trao đổi capabilities khi init.
+- Ecosystem: hàng nghìn servers đã publish (xem https://github.com/modelcontextprotocol/servers + registries).
 
 ### Kiến trúc 3 vai
 
@@ -202,7 +203,7 @@ Trong Android project của bạn, list 5 recurring tasks. Mỗi task map vào 1
 | **stdio** (local process) | Server chạy trên máy bạn | Zero network, fast | Mỗi máy phải install |
 | **HTTP (streamable)** | Server remote hosted | Share server với team | Cần auth, latency |
 
-> **SSE legacy** — spec 2026-07-28 không dùng SSE nữa, đổi sang streamable HTTP. Nếu thấy docs cũ dạy SSE → outdated.
+> **SSE note** — recent MCP revisions moved to streamable HTTP; older examples still show SSE. Prefer streamable HTTP for new work; check the current spec page for transport details.
 
 ### Security: untrusted inputs
 
@@ -398,6 +399,59 @@ Viết `.claude/guard-rails.md` cho project Android của bạn (10-15 rules, ca
 
 ---
 
+## 1.6 — Memory architecture (where context comes from)
+
+### What
+
+Khi bạn chat với Claude Code, "context" không chỉ là message user gõ — nó được assemble từ nhiều nguồn, theo priority:
+
+| Layer | Nguồn | Priority | Khi nào dùng |
+|-------|-------|----------|--------------|
+| **System prompt** | Claude Code built-in | Highest | Không chỉnh được |
+| **CLAUDE.md** (project) | File ở repo root | Persistent per project | Coding conventions, build commands, "always run tests before commit" |
+| **CLAUDE.md** (user) | `~/.claude/CLAUDE.md` | Persistent per user | Personal prefs (tone, STAR 90s) |
+| **memory/** files | `.claude/memory/*.md` with MEMORY.md index | Pulled when relevant | Facts the agent should recall across sessions |
+| **Skills frontmatter + body** | `.claude/skills/<name>/SKILL.md` | Loaded when skill triggers | Reusable capability |
+| **MCP tool results** | Live from server call | Per call | External state (Jira ticket, file contents) |
+| **Conversation history** | This chat so far | Oldest→newest, compacted when full | Working memory |
+| **User message** | What bạn vừa gõ | Immediate | Current intent |
+
+### Curation guidance
+
+- **CLAUDE.md** — short, declarative, project-wide invariants. Example:
+  ```
+  - Kotlin, Android, Jetpack Compose. Min SDK 26.
+  - Run `./gradlew ktlintCheck` before committing.
+  - All ViewModels use StateFlow, never LiveData.
+  - Commit messages follow Conventional Commits.
+  ```
+- **memory/** — facts you want recalled next session. Types: user (who I am), feedback (what I corrected), project (business context), reference (where to find X).
+- **User message** — the task. Don't repeat what's already in CLAUDE.md.
+
+### Context budget
+
+Context windows are finite (200K-1M depending on model). Budget:
+- Reserve ~30% for system + CLAUDE.md + memory (fixed overhead)
+- ~40% for conversation history (grows)
+- ~30% for tool results (bursty when reading many files)
+
+When context crowds, Claude Code auto-compacts the oldest history. You can help by:
+- Explicit `/compact` when switching topics
+- Shorter CLAUDE.md (drop stale items)
+- Prefer `Grep`/`Glob` + targeted `Read` over reading whole directories
+
+### Common mistakes
+- ❌ Dumping entire specs into user message → bloats history forever
+- ❌ CLAUDE.md > 300 lines → reloaded every turn, burns cache
+- ❌ Hard-coded facts in prompts that should live in memory/
+
+### Exercise
+1. Mở `CLAUDE.md` project (hoặc tạo) — viết 8-12 dòng invariants
+2. List 3 facts bạn muốn nhớ cross-session → ghi vào `.claude/memory/`
+3. Chạy `/compact` sau task để xem context collapse
+
+---
+
 ## ✅ Checkpoint — Module 1
 
 Tự trả lời **không nhìn docs** (10 phút):
@@ -405,7 +459,7 @@ Tự trả lời **không nhìn docs** (10 phút):
 1. 5 thành phần của workflow là gì?
 2. Skill vs Command — 2 khác biệt chính?
 3. Khi nào dùng PostToolUse hook thay vì sửa skill prompt?
-4. MCP spec 2026-07-28 khác bản cũ chỗ nào về transport?
+4. MCP transport hiện tại khác SSE cũ chỗ nào? Session lifecycle gồm những bước gì?
 5. "Context grounding" nghĩa là gì — cho ví dụ?
 6. "Instruction hierarchy" — nếu user prompt conflict với system prompt, Claude theo cái nào?
 7. Stripe max-2-CI-round pattern giải quyết failure mode nào?
@@ -422,9 +476,9 @@ Tự trả lời **không nhìn docs** (10 phút):
 
 - Claude Code docs — Skills: https://docs.claude.com/en/docs/claude-code/skills
 - Claude Code docs — Hooks: https://docs.claude.com/en/docs/claude-code/hooks
-- MCP spec 2026-07-28: https://modelcontextprotocol.io/specification/2026-07-28
-- MCP server list (9000+): https://mcp.so
+- MCP spec (current revision): https://modelcontextprotocol.io/specification
+- MCP server list: https://mcp.so + https://github.com/modelcontextprotocol/servers
 - Anthropic Skills blog: https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills
-- Stripe Minions (safety pattern): https://rickhigh.substack.com/p/inside-stripes-ai-software-factory
+- Stripe Minions (safety pattern, secondary source — verify with Stripe's own blog): https://rickhigh.substack.com/p/inside-stripes-ai-software-factory
 
 → Next: [Module 2 — Design method](module-2-design.md)

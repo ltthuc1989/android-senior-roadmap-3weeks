@@ -103,9 +103,18 @@ Claude Code matcher description → invoke skill → body prompt loaded vào con
 
 ### Install via `claude mcp add`
 
-CLI syntax:
+CLI syntax (stdio server):
 ```bash
-claude mcp add <name> --command <command> [--env KEY=VALUE]
+claude mcp add <name> [-e KEY=VALUE]... -- <cmd> [args...]
+```
+
+The `--` separates Claude Code flags from the MCP server command. `-e` sets env vars.
+
+Other useful commands:
+```bash
+claude mcp list              # list configured servers
+claude mcp remove <name>     # remove
+claude mcp get <name>        # show config
 ```
 
 ### Must-have MCP cho Android senior
@@ -114,8 +123,7 @@ claude mcp add <name> --command <command> [--env KEY=VALUE]
 
 ```bash
 # Remote Atlassian MCP (OAuth 2.0)
-claude mcp add atlassian \
-  --command "npx -y mcp-remote https://mcp.atlassian.com/v1/sse"
+claude mcp add atlassian -- npx -y mcp-remote https://mcp.atlassian.com/v1/sse
 ```
 
 Khi chạy lần đầu, browser mở OAuth flow → cho phép.
@@ -130,8 +138,7 @@ Test:
 Wired tự động nếu dùng `gh` CLI + Claude Code. Nếu cần explicit:
 
 ```bash
-claude mcp add github --command "npx -y @modelcontextprotocol/server-github" \
-  --env GITHUB_TOKEN=$(gh auth token)
+claude mcp add github -e GITHUB_TOKEN=$(gh auth token) -- npx -y @modelcontextprotocol/server-github
 ```
 
 Test:
@@ -144,7 +151,7 @@ Test:
 Khi Compose, Kotlin, Hilt, Room ra version mới, training cutoff của Claude không có. Context7 fetch docs live.
 
 ```bash
-claude mcp add context7 --command "npx -y @upstash/context7-mcp"
+claude mcp add context7 -- npx -y @upstash/context7-mcp
 ```
 
 Test:
@@ -379,6 +386,26 @@ Hooks = event-driven commands run deterministically khi event happens. Khác v�
 | **UserPromptSubmit** | User submits prompt | Inject context, log |
 | **Notification** | Claude displays notification | Forward to Slack |
 
+### Hook input/output protocol — **JSON on stdin, JSON on stdout**
+
+> ⚠️ **Common mistake:** Many examples online show `$CLAUDE_TOOL_INPUT` env vars. Claude Code hooks actually **receive a JSON payload on stdin** and optionally write a JSON response on stdout. An env-var hook silently does nothing — looks fine, blocks nothing.
+
+**Input (stdin) — PreToolUse example:**
+```json
+{
+  "session_id": "...",
+  "tool_name": "Bash",
+  "tool_input": { "command": "git push --force", "description": "..." },
+  "cwd": "/path/to/project"
+}
+```
+
+**Output options:**
+- Exit 0 with no stdout → allow
+- Exit 0 with `{"continue": false, "stopReason": "..."}` on stdout → block + explain
+- Exit 0 with `{"decision": "approve"|"block", "reason": "..."}` → explicit decision (ask-level)
+- Exit non-zero → warn; the tool call still proceeds unless `continue:false` returned
+
 ### Config — `.claude/settings.json`
 
 ```json
@@ -389,7 +416,7 @@ Hooks = event-driven commands run deterministically khi event happens. Khác v�
         "matcher": "Bash",
         "hooks": [{
           "type": "command",
-          "command": "bash -c 'if echo \"$CLAUDE_TOOL_INPUT\" | grep -qE \"git push.*--force|rm -rf /|rm -rf \\\\.env\"; then echo BLOCKED && exit 2; fi'"
+          "command": ".claude/hooks/block-risky.sh"
         }]
       }
     ],
@@ -398,14 +425,14 @@ Hooks = event-driven commands run deterministically khi event happens. Khác v�
         "matcher": "Edit|Write",
         "hooks": [{
           "type": "command",
-          "command": "bash -c 'if echo \"$CLAUDE_TOOL_INPUT\" | grep -qE \"\\.kt$|\\.kts$\"; then ./gradlew ktlintCheck --daemon 2>/dev/null | tail -20; fi'"
+          "command": ".claude/hooks/ktlint-on-kotlin.sh"
         }]
       },
       {
         "matcher": ".*",
         "hooks": [{
           "type": "command",
-          "command": "echo \"$(date -u +%FT%TZ) $CLAUDE_TOOL_NAME\" >> .claude/log/tool-calls.jsonl"
+          "command": ".claude/hooks/log-tool-call.sh"
         }]
       }
     ],
@@ -413,7 +440,7 @@ Hooks = event-driven commands run deterministically khi event happens. Khác v�
       {
         "hooks": [{
           "type": "command",
-          "command": "echo \"$(date -u +%FT%TZ) session_end\" >> .claude/log/sessions.jsonl"
+          "command": ".claude/hooks/log-session-end.sh"
         }]
       }
     ]
@@ -421,25 +448,18 @@ Hooks = event-driven commands run deterministically khi event happens. Khác v�
 }
 ```
 
-### Environment variables available in hooks
-
-- `$CLAUDE_TOOL_NAME` — name of tool being called
-- `$CLAUDE_TOOL_INPUT` — JSON input to tool
-- `$CLAUDE_SESSION_ID`
-- `$CLAUDE_PROJECT_DIR`
-
-### Exit codes matter
-
-- `0` — success, continue
-- `2` — **block the tool call** (PreToolUse only)
-- other non-zero — warn but continue
-
-### Pattern: blocklist of patterns
+### Pattern: blocklist of patterns (correct stdin-JSON version)
 
 ```bash
-# .claude/hooks/block-risky.sh
 #!/bin/bash
-INPUT="$CLAUDE_TOOL_INPUT"
+# .claude/hooks/block-risky.sh
+# Read hook payload from stdin
+input=$(cat)
+tool_name=$(echo "$input" | jq -r '.tool_name // empty')
+command=$(echo "$input" | jq -r '.tool_input.command // empty')
+
+[[ "$tool_name" != "Bash" ]] && exit 0
+
 PATTERNS=(
   "git push.*--force"
   "git push.*-f[^a-z]"
@@ -454,22 +474,42 @@ PATTERNS=(
   "wget.*\\| *sh"
 )
 for p in "${PATTERNS[@]}"; do
-  if echo "$INPUT" | grep -qE "$p"; then
-    echo "BLOCKED by hook: pattern '$p'" >&2
-    exit 2
+  if echo "$command" | grep -qE "$p"; then
+    # Emit block response on stdout
+    jq -n --arg reason "BLOCKED by hook: pattern '$p'" \
+      '{continue: false, stopReason: $reason}'
+    exit 0
   fi
 done
 exit 0
 ```
 
-Reference trong `settings.json`:
-```json
-{
-  "PreToolUse": [{
-    "matcher": "Bash",
-    "hooks": [{ "type": "command", "command": ".claude/hooks/block-risky.sh" }]
-  }]
-}
+### Pattern: post-edit lint (stdin-JSON)
+
+```bash
+#!/bin/bash
+# .claude/hooks/ktlint-on-kotlin.sh
+input=$(cat)
+file_path=$(echo "$input" | jq -r '.tool_input.file_path // empty')
+case "$file_path" in
+  *.kt|*.kts)
+    ./gradlew ktlintCheck --daemon -PktlintCheckOnly="$file_path" 2>/dev/null | tail -20
+    ;;
+esac
+exit 0
+```
+
+### Pattern: structured tool-call log
+
+```bash
+#!/bin/bash
+# .claude/hooks/log-tool-call.sh
+input=$(cat)
+mkdir -p .claude/log
+# Pass through the full payload plus a timestamp
+echo "$input" | jq -c --arg ts "$(date -u +%FT%TZ)" '. + {ts: $ts}' \
+  >> .claude/log/tool-calls.jsonl
+exit 0
 ```
 
 ### Common mistakes
@@ -532,6 +572,38 @@ Rule: parallel khi **independent**. Nếu B cần output của A → sequential.
 - **Foreground:** parent block cho đến khi xong (hiếm khi muốn, trừ synchronous dependency)
 
 Prefer **background** cho task > 30s để không block UI.
+
+### Git worktrees for parallel agents (critical for multi-candidate patterns)
+
+Khi N agents viết code song song, nếu cùng working tree → `git status` conflict, agents overwrite nhau. Giải pháp: **mỗi agent 1 worktree**.
+
+```bash
+# Setup: create isolated trees from main
+git worktree add ../candidate-1 main
+git worktree add ../candidate-2 main
+git worktree add ../candidate-3 main
+
+# Each agent gets --cwd pointing to its own tree
+claude -p "fix the bug in UserRepository.kt" --cwd ../candidate-1 &
+claude -p "fix the bug in UserRepository.kt" --cwd ../candidate-2 &
+claude -p "fix the bug in UserRepository.kt" --cwd ../candidate-3 &
+wait
+
+# After selecting best candidate, merge back
+cd ../candidate-2 && git diff main > ../patch.diff
+cd ../main && git apply ../patch.diff
+
+# Cleanup
+git worktree remove ../candidate-1
+git worktree remove ../candidate-3
+```
+
+Essential cho **Case E — Agentless 5-candidate pattern**: without worktrees, 5 parallel agents stomp on each other's edits. See [case-e-agentless-fix.md](../case-studies/case-e-agentless-fix.md).
+
+### Testing skills before shipping
+
+- `claude plugin eval <skill-name>` — if available, runs skill against a test-case directory and reports pass/fail. Check `claude plugin --help` for current syntax (API evolving).
+- Alternative: write a shell wrapper that invokes `claude -p "/<skill> <args>"` on 10-20 input fixtures, diff output against expected. See Module 4.5.
 
 ### Pseudo-code
 

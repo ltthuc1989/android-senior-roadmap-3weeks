@@ -131,9 +131,9 @@ Comparison:
 | Grep codebase | **Grep tool** |
 | Narrow files | Claude native |
 | Read target file | **Read tool** |
-| Spawn 5 parallel candidates | **5 `Agent` calls (fresh, parallel in 1 message)** |
-| Apply patch to scratch copy | Bash (`git stash`, `git apply`, `git stash pop`) |
-| Run tests on each | **Custom android-mcp `gradle_task`** (from Case D) |
+| Spawn 5 parallel candidates | **5 `Agent` calls (fresh, parallel in 1 message)**, each in its own `git worktree` so edits don't collide |
+| Apply patch to scratch copy | Each worktree **is** the scratch copy — no stash needed |
+| Run tests on each | **Custom android-mcp `gradle_task`** (from Case D), executed inside each worktree |
 | Rank | Claude native |
 | Apply winner | **Edit / Write** |
 | Commit | Bash |
@@ -192,6 +192,38 @@ cp <repo>/docs/ai-mastery/workflow-building/skills/android-agentless-fix/SKILL.m
 # Invoke
 > /android-agentless-fix bug="NullPointerException in LoginViewModel on empty email" test="app/src/test/java/.../LoginViewModelTest.kt#emptyEmail"
 ```
+
+### Isolation via git worktrees (critical)
+
+Without isolation, 5 parallel agents editing `LoginViewModel.kt` stomp on each other. The skill (or a wrapper) MUST set up a worktree per candidate:
+
+```bash
+# Setup (done by skill before spawning agents)
+for i in 1 2 3 4 5; do
+  git worktree add "../.agentless-candidate-$i" HEAD
+done
+
+# Each agent is invoked with --cwd pointing to its worktree
+claude -p "$CANDIDATE_PROMPT_1" --cwd ../.agentless-candidate-1 &
+claude -p "$CANDIDATE_PROMPT_2" --cwd ../.agentless-candidate-2 &
+# ... 3, 4, 5
+wait
+
+# Evaluate each
+for i in 1 2 3 4 5; do
+  (cd "../.agentless-candidate-$i" && ./gradlew testDebugUnitTest --tests "$TARGET_TEST" --console=plain)
+done
+
+# Apply winner's diff to real tree, cleanup losers
+cd "../.agentless-candidate-$WINNER" && git diff HEAD > /tmp/winner.patch
+cd - && git apply /tmp/winner.patch
+
+for i in 1 2 3 4 5; do
+  git worktree remove --force "../.agentless-candidate-$i"
+done
+```
+
+This is what makes "parallel candidates" actually parallel — see Module 3.5 for worktree rationale.
 
 ### Shell wrapper (alternative to Claude Code skill)
 

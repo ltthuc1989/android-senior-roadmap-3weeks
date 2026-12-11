@@ -63,7 +63,7 @@ Sau 8 module, bạn có thể:
 | 2 | [Design method](module-2-design.md) | 6-7h | ⭐ Must |
 | 3 | [Implement](module-3-implement.md) | 8-10h | ⭐ Must |
 | 4 | [Verify + Iterate](module-4-verify.md) | 3-4h | ⭐ Must |
-| 5 | [Case studies A-F](case-studies/) | 12-18h | 🔸 Chọn 3-4 case |
+| 5 | [Case studies A-H](case-studies/) | 14-20h | 🔸 Chọn 3-4 case; G/H are Grab-specific |
 | 6 | [Industry patterns](module-6-industry.md) | 2h (reference) | 🔸 Tra khi design |
 | 7 | [Advanced](module-7-advanced.md) | 4-6h | 🔹 Sau 2 case studies |
 | 8 | [Capstone](module-8-capstone.md) | 6-10h | ⭐ Must (portfolio) |
@@ -93,7 +93,7 @@ Trả lời tự thân — nếu **dưới 6/10 đúng** cuối curriculum = c�
 2. EARS notation có 5 format — kể tên + ví dụ mỗi cái?
 3. Architecture A (stateless) vs D (Agentless) khác gì về failure mode?
 4. Khi nào fork subagent thay vì fresh?
-5. Vì sao MCP spec 2026-07-28 là stateless?
+5. Giải thích MCP session lifecycle (initialize → capabilities → tool calls → shutdown)?
 6. Guard-rail "max 2 CI rounds" đến từ pattern nào, công ty nào?
 7. SKILL.md frontmatter cần những field gì?
 8. PostToolUse hook triggered khi nào, có thể làm gì?
@@ -117,6 +117,8 @@ Trả lời tự thân — nếu **dưới 6/10 đúng** cuối curriculum = c�
 - [Case D — Custom MCP server](case-studies/case-d-custom-mcp.md) *(portfolio piece)*
 - [Case E — Agentless bug-fix pipeline](case-studies/case-e-agentless-fix.md) *(advanced)*
 - [Case F — Stripe-style unattended PR factory](case-studies/case-f-unattended-factory.md) *(advanced)*
+- [Case G — VoIP ANR root-cause workflow](case-studies/case-g-voip-anr.md) *(⭐ Grab Interactive Communications)*
+- [Case H — Chat reconnect with resume-from-seq](case-studies/case-h-chat-reconnect.md) *(⭐ Grab Message Center pattern)*
 
 ### Reference
 - [Module 6 — Industry patterns](module-6-industry.md) *(10 patterns từ Stripe/Shopify/Anthropic/Princeton/UIUC/GitHub/AWS)*

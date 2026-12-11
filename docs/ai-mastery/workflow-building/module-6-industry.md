@@ -12,7 +12,7 @@ Stripe runs AI coding agents that **autonomously** produce PRs. Code review by h
 ### Who + source
 - **Stripe**, in production early 2026
 - Scale: **~1,300 PRs/week** merged từ unattended Minions
-- Sources: [Inside Stripe's AI Software Factory (Rick Hickey)](https://rickhigh.substack.com/p/inside-stripes-ai-software-factory) · [ZenML case study](https://www.zenml.io/llmops-database/ai-powered-developer-productivity-with-minions-and-machine-to-machine-payments)
+- Sources (secondary — verify against Stripe's own engineering blog): [Inside Stripe's AI Software Factory on Substack](https://rickhigh.substack.com/p/inside-stripes-ai-software-factory) · [ZenML case study](https://www.zenml.io/llmops-database/ai-powered-developer-productivity-with-minions-and-machine-to-machine-payments)
 
 ### When to adopt
 - Có hosted dev environment isolated (Docker, Codespaces, Dagger)
@@ -200,8 +200,8 @@ Princeton NLP: performance of coding agent determined **by tool interface design
 UIUC paper: **skip agent decision loop**. Fixed 2-phase pipeline: localize bug → repair with multiple candidates → test filter.
 
 ### Who + source
-- **UIUC** (Ziyi Shi, Chunqiu Xia, Yifei Wang, Lingming Zhang)
-- Source: [Agentless paper](https://arxiv.org/html/2407.01489v1)
+- **UIUC** (Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, Lingming Zhang)
+- Source: [Agentless paper (arXiv:2407.01489)](https://arxiv.org/abs/2407.01489)
 - Result: 27.33% SWE-bench Lite at **lowest cost** of open-source agents (as of July 2024)
 
 ### Why it beats agent loops for bug-fix

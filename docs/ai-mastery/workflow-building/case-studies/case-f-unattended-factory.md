@@ -105,30 +105,46 @@ New primitives this introduces (beyond Case A):
 
 ---
 
-## 6. Docker Compose example
+## 6. Docker image + Compose
+
+No official public Claude Code Docker image exists. Build your own:
+
+```dockerfile
+# Dockerfile (build once, tag `my-claude-runner:latest`)
+FROM node:20-alpine
+RUN apk add --no-cache git bash curl github-cli jq openjdk17
+RUN npm install -g @anthropic-ai/claude-code
+WORKDIR /workspace
+ENTRYPOINT ["claude"]
+```
+
+Build:
+```bash
+docker build -t my-claude-runner:latest .
+```
 
 ```yaml
 # docker-compose.factory.yml
 services:
   claude-factory:
-    image: ghcr.io/anthropic/claude-code:latest  # or your custom image
+    image: my-claude-runner:latest
     environment:
-      - CLAUDE_API_KEY=${CLAUDE_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - GH_TOKEN=${GH_TOKEN}
       - ATLASSIAN_OAUTH=${ATLASSIAN_OAUTH}
       - SLACK_WEBHOOK=${SLACK_WEBHOOK}
       - TICKET_ID=${TICKET_ID}           # Passed by runner
-      - ANDROID_PROJECT=/workspace
+      - REPO_URL=${REPO_URL}
     volumes:
       - ./workspace:/workspace            # Isolated fresh clone
       - factory-gradle-cache:/root/.gradle  # Cache across runs
     working_dir: /workspace
+    # Headless invocation: `-p` is Claude Code's print/headless mode.
+    entrypoint: ["bash", "-c"]
     command: >
-      bash -c "
-        git clone $$REPO_URL /workspace &&
-        cd /workspace &&
-        claude -p '/jira-to-pr $$TICKET_ID --apply --draft' --no-interactive
-      "
+      "git clone $$REPO_URL /workspace &&
+       cd /workspace &&
+       claude -p '/jira-to-pr $$TICKET_ID --apply --draft'"
     networks:
       - factory-net
 
@@ -182,7 +198,7 @@ Webhook from Jira → `repository_dispatch` → triggers.
 | Layer | Guard | Implementation |
 |-------|-------|----------------|
 | **Container isolation** | AI can't touch host | Docker Compose network isolation + volume mounts scoped |
-| **Credentials limited** | Factory token can push but not merge | Separate `GH_FACTORY_TOKEN` with `contents: write` NOT `merge` |
+| **Credentials limited** | Factory token can push but cannot bypass review | Fine-grained PAT scoped to specific repo with `contents: write` + `pull_requests: write`. **Merge gating is NOT a token scope** — it's enforced by **branch protection** (required reviewers, required checks). Lock main branch so no token can push/merge directly. |
 | **Draft-only** | PR requires human merge | `gh pr create --draft` + branch protection "require 1 review" |
 | **Max CI** | No infinite retry | Skill enforces `MAX_CI = 2` |
 | **File scope** | Can't touch secrets | PreToolUse hook block `.env`, `secrets/` |

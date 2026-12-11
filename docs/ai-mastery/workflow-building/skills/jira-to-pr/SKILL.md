@@ -119,13 +119,15 @@ Make code changes via Edit/Write tools. Follow:
 Analyze the failure, apply fix, re-run tests.
 
 - Pass → continue to Step 10
-- Fail → STOP. Revert all staged changes:
+- Fail → STOP. **Do not destroy work.** Leave the branch for user inspection:
   ```
-  git reset --hard HEAD
-  git switch main
-  git branch -D feat/<TICKET_ID>-<slug>
+  git status                                    # show state to user
+  git switch main                               # move off the failing branch
+  # Keep feat/<TICKET_ID>-<slug> intact — user may want to inspect/salvage
   ```
-  Surface the failure logs + what was attempted. DO NOT attempt Round 3.
+  Then surface: full failure logs, what was attempted in each round, diff of current branch vs main, and a suggested next step. DO NOT attempt Round 3.
+
+  > **Never** run `git reset --hard`, `git branch -D`, or `git clean -fdx` without explicit user confirmation. Violates Module 1.5 Pattern 2 (ask-before-destructive). If user later says "throw it away", only then delete the branch.
 
 ### Step 10 — Commit
 
@@ -204,7 +206,7 @@ If workflow stops mid-run:
 
 ## Dependencies
 
-- Atlassian MCP (`claude mcp add atlassian ...`)
+- Atlassian MCP (`claude mcp add atlassian -- npx -y mcp-remote https://mcp.atlassian.com/v1/sse`)
 - `gh` CLI authenticated
 - Project has `./gradlew` wrapper
 - `.claude/guard-rails.md` (optional but recommended)

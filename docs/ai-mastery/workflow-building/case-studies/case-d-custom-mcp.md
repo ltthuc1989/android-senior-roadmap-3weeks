@@ -227,8 +227,8 @@ npm run build
 # Dist at ./dist/index.js
 
 # Register with Claude Code
-claude mcp add android-mcp --command "node $(pwd)/dist/index.js" \
-  --env ANDROID_PROJECT_DIR=/path/to/your/android/project
+claude mcp add android-mcp -e ANDROID_PROJECT_DIR=/path/to/your/android/project \
+  -- node "$(pwd)/dist/index.js"
 
 # Verify
 claude mcp list
@@ -269,8 +269,7 @@ npm install -g android-mcp
 ## Configure (Claude Code)
 
 ```bash
-claude mcp add android-mcp --command "android-mcp" \
-  --env ANDROID_PROJECT_DIR=/path/to/project
+claude mcp add android-mcp -e ANDROID_PROJECT_DIR=/path/to/project -- android-mcp
 ```
 
 ## Tools
@@ -356,6 +355,6 @@ Portfolio impact: 3 LinkedIn reactions from Android engineering managers, 1 pv c
 ## 🔗 Cross-reference
 
 - MCP SDK: https://github.com/modelcontextprotocol/typescript-sdk
-- MCP spec: https://modelcontextprotocol.io/specification/2026-07-28
+- MCP spec: https://modelcontextprotocol.io/specification
 - SWE-agent ACI principles: [Module 6 Pattern 6](../module-6-industry.md#pattern-6--swe-agent-aci-agent-computer-interface)
 - Module 3.3 (which this case expands): [Module 3.3](../module-3-implement.md#33--build-custom-mcp-server-adb--gradle--logcat)

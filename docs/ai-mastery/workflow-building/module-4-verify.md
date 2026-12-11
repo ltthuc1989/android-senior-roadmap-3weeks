@@ -283,6 +283,106 @@ Set baseline for your dev work *this week* (track 4 SPACE metrics). After 2 week
 
 ---
 
+## 4.5 — Testing the skills themselves
+
+A skill is code (prompt + behavior). Code without tests rots. Treat prompts like production code.
+
+### Three test tiers
+
+| Tier | What it tests | Tool |
+|------|---------------|------|
+| **Snapshot tests on prompt text** | Did we accidentally change the SKILL.md body? | `git diff` on committed snapshots; CI fails on uncommitted drift |
+| **Eval set** | Does the skill produce acceptable output across N inputs? | Shell runner that invokes `claude -p "/<skill> <args>"` on fixtures, diffs against expected |
+| **Regression** | Does the skill still work after model upgrade or SKILL.md edit? | Re-run eval set; threshold-based pass (e.g. "≥ 18/20 cases pass") |
+
+### Eval set example
+
+```
+tests/jira-to-pr/
+├── fixtures/
+│   ├── bug-small.jira.txt       # input: a small bug ticket
+│   ├── bug-small.expected.diff  # expected code change (approximate)
+│   ├── feature-ui.jira.txt
+│   ├── feature-ui.expected.diff
+│   └── ambiguous.jira.txt       # ambiguous → skill should ASK user, not act
+└── run.sh
+```
+
+Runner:
+```bash
+#!/bin/bash
+# tests/jira-to-pr/run.sh
+PASS=0; FAIL=0
+for input in fixtures/*.jira.txt; do
+  name=$(basename "$input" .jira.txt)
+  expected="fixtures/${name}.expected.diff"
+  actual=$(TICKET_FILE="$input" claude -p "/jira-to-pr --dry-run FAKE-1" 2>/dev/null)
+  # Semantic diff — cheap: substring match on expected key phrases
+  if grep -qF "$(head -1 "$expected")" <<< "$actual"; then
+    PASS=$((PASS+1)); echo "✅ $name"
+  else
+    FAIL=$((FAIL+1)); echo "❌ $name"
+    diff <(echo "$actual") "$expected" | head -20
+  fi
+done
+echo "Pass: $PASS / $((PASS+FAIL))"
+[[ $FAIL -eq 0 ]]
+```
+
+### Snapshot tests (catch accidental edits)
+
+```bash
+#!/bin/bash
+# tests/snapshots.sh
+for skill in .claude/skills/*/SKILL.md; do
+  hash=$(sha256sum "$skill" | cut -d' ' -f1)
+  stored=$(cat "tests/snapshots/$(basename $(dirname $skill)).sha" 2>/dev/null)
+  if [[ "$hash" != "$stored" ]]; then
+    echo "⚠️  Skill $skill changed. Review, then: echo $hash > tests/snapshots/..."
+    exit 1
+  fi
+done
+```
+
+### When to add eval test
+- After every bug found in production use — the failing input becomes a regression test
+- Before refactoring skill body — capture current behavior, verify refactor preserves it
+- When upgrading model tier in skill — re-run eval, measure delta
+
+### CI integration
+
+```yaml
+# .github/workflows/skill-tests.yml
+name: Skill tests
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Snapshots
+        run: ./tests/snapshots.sh
+      - name: Eval set (dry-run only)
+        run: ./tests/jira-to-pr/run.sh
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+### Cost note
+Eval runs cost real tokens. Keep fixtures small, use cheap tier for evals, cache fixtures. A 20-case eval on cheap tier costs under $0.50.
+
+### Common mistakes
+- ❌ No fixture → every bug recurs
+- ❌ Exact string diff → fails on legitimate formatting variance; use semantic/keyword match
+- ❌ Eval only on happy path → missed regressions in error handling
+
+### Exercise 4.5
+For the skill you shipped in Module 3, write 5 eval fixtures + runner. Commit snapshot hash. Break the skill on purpose; verify test fails.
+
+---
+
 ## ✅ Checkpoint — Module 4
 
 - [ ] Workflow có ≥ 5 test cases (positive + negative + edge)
@@ -290,6 +390,7 @@ Set baseline for your dev work *this week* (track 4 SPACE metrics). After 2 week
 - [ ] Log file emit đúng schema, có `jq` oneliner tính success rate
 - [ ] Change log pattern ở bottom SKILL.md
 - [ ] Measurement plan có framework + control cụ thể, không "3x faster" nào
+- [ ] Eval set + snapshot test cho skill, CI chạy green
 
 ---
 

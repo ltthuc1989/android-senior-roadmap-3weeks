@@ -157,7 +157,7 @@ See [skills/jira-to-pr/SKILL.md](../skills/jira-to-pr/SKILL.md) for full 120-lin
 ### Setup steps
 ```bash
 # 1. Wire Atlassian MCP
-claude mcp add atlassian --command "npx -y mcp-remote https://mcp.atlassian.com/v1/sse"
+claude mcp add atlassian -- npx -y mcp-remote https://mcp.atlassian.com/v1/sse
 
 # 2. Install skill
 mkdir -p .claude/skills/jira-to-pr
