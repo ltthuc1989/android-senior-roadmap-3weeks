@@ -125,81 +125,129 @@ Open protocol for AI clients to connect to tools/data (git, JIRA, Figma, DB) via
 
 ---
 
-### Q085. Review AI-generated PR — checklist bạn apply trước approve?
-**EN:** Reviewing AI-generated PR — your checklist?
+### Q085. Làm sao bạn author 1 skill tốt từ zero? Không chỉ "AI, write me a skill".
+**EN:** Walk me through authoring a good skill from zero — not just prompting AI to write one.
 
-**Source:** [Grab Engineering blog](https://engineering.grab.com/app-stability-at-scale-with-a-layered-defense) — 2024, ⚠️ medium-confidence
-**Quote:** *"Grab writes custom lint rules after production crashes, so the same patterns get caught in hand-written and AI-generated code."*
-**Asked at:** Grab
-**Difficulty:** ⭐⭐ (medium)
-**Related reading:** [day-14-ai.md](../../week-2/day-14-ai.md)
+**Source:** [Anthropic Agent Skills best-practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) — 2025, ✅ high-confidence
+**Quote:** *"Create evaluations BEFORE writing extensive documentation. This ensures your Skill solves real problems rather than documenting hypothetical ones."*
+**Asked at:** Generic (2026 industry-standard question — Grab, Shopify, Stripe will probe)
+**Difficulty:** ⭐⭐⭐ (hard)
+**Related reading:** [module-9-skill-authoring-craft.md](../../ai-mastery/workflow-building/module-9-skill-authoring-craft.md)
 
 #### 🇻🇳 Trả lời
 
-Lint pass; edge case covered; không fabricate API (gọi method không tồn tại); test chạy; không log secret; thread/coroutine correctness; no silent try/catch; conform CLAUDE.md/style.
+7-step process từ Module 9 (Anthropic Agent Skills + Agent Skills open spec):
+
+1. **Capture** 1-paragraph intent từ stakeholder
+2. **EARS acceptance criteria** 3-5 "When X, shall Y" (AWS Kiro pattern)
+3. **Pick primitive** — Skill / Command / Hook / Subagent (decision table Module 1.2)
+4. **Fill template chuẩn** — frontmatter (name 1-64 lowercase-hyphen, description third-person ≤ 1024 chars) + 10 required sections (Role & scope / When to invoke / Inputs / Outputs / Preconditions / Steps với pre-post-error / Safety rules / Observability / Rollback / Negative examples)
+5. **Write prose** theo 7 rules: role priming + step structure + explicit boundaries + escape hatches + idempotency + progress visibility + error by class
+6. **Attach safety hooks + negative examples** — ≥ 1 incident thật (date + what happened + rule extracted)
+7. **Verify compliance** 14-point checklist (method 1) + LLM-as-judge (method 3) + live-eval với ≥ 3 scenarios (Anthropic ship-checklist)
+
+Example concrete: `jira-to-pr` skill — anchor trên Stripe Minions max-2-CI-rounds pattern (1000+ PRs/tuần). `skill-review-pr` skill — anchor trên Shopify Aquifer parallel-subagent composition.
 
 **Điểm interviewer hay đào sâu:**
-- custom lint for AI patterns
-- mutation testing to catch no-op tests
-- SBOM for AI-pulled deps
+- Claude-A / Claude-B authoring pattern (Anthropic)
+- Progressive Disclosure (metadata ~100 tokens startup)
+- Why template + verify > "AI generate alone"
 
 #### 🇬🇧 Answer
 
-Lint pass; edge cases; no hallucinated APIs; tests pass; no leaked secrets; threading correctness; no swallowed exceptions; style conformance.
+I follow Module 9's 7-step process, anchored on Anthropic's Agent Skills best-practices and the Agent Skills open spec:
+
+1. **Capture** a 1-paragraph intent from the stakeholder
+2. **EARS acceptance criteria** — 3-5 "When X, shall Y" statements (AWS Kiro's pattern)
+3. **Pick the primitive** — Skill vs Command vs Hook vs Subagent
+4. **Fill the canonical template** — frontmatter plus 10 required sections: Role & scope, When to invoke, Inputs, Outputs, Preconditions, Steps (each with action / precondition / postcondition / on-error class), Safety rules, Observability, Rollback, Negative examples
+5. **Write prose** using 7 rules: role priming, step structure, explicit boundaries, escape hatches, idempotency, progress visibility, error handling by class
+6. **Encode negative examples** — at least one real incident with date, what happened, and the rule extracted from it
+7. **Verify compliance** — 14-point human checklist, LLM-as-judge grader, and live eval against ≥ 3 scenarios per Anthropic's ship-checklist
+
+Anthropic's rule anchors this: *"Create evaluations BEFORE writing extensive documentation."* I'd point at our repo's `jira-to-pr` skill — rewritten template-compliant, citing Stripe Minions' max-2-CI-rounds pattern — as the concrete artifact.
 
 **What interviewers probe deeper:**
-- custom lint for AI patterns
-- mutation testing to catch no-op tests
-- SBOM for AI-pulled deps
+- Claude-A / Claude-B authoring pattern
+- Progressive Disclosure (metadata ~100 tokens at startup)
+- Why template + verify discipline beats "AI generate alone"
 
 #### 🪤 Trap / common wrong answer
 
-> Trusting green CI — AI may add no-op tests.
+> "Tôi prompt AI: 'write me a skill for X', rồi copy vào `.claude/skills/`." → Thiếu template chuẩn, không có negative examples, không có verify step, không có observability log. Stripe/Grab/Shopify sẽ fail candidate ở câu follow-up đầu tiên về tribal knowledge encoding.
 
 #### 🔗 Follow-up questions
 
-- *custom lint for AI patterns?*
-- *mutation testing to catch no-op tests?*
-- *SBOM for AI-pulled deps?*
+- *Claude-A / Claude-B pattern khác peer-review truyền thống thế nào?*
+- *Template-first vs prompt-first — vì sao Anthropic recommend template?*
+- *Rule "SKILL.md ≤ 500 lines" đến từ đâu và tại sao?*
 
 ---
 
-### Q086. Khi nào bạn NOT dùng AI? Task nào bạn prefer tự viết hoàn toàn?
-**EN:** When do you NOT use AI? Which tasks you prefer to code by hand?
+### Q086. AI-generate vs tự viết skill — khác biệt gì? Senior khác junior ở đâu?
+**EN:** AI-generated vs hand-authored skill — what distinguishes them? How does senior differ from junior?
 
-**Source:** [Standard Android interview canon](https://arxiv.org/abs/2502.18505) — 2026, ⚠️⚠️ low-confidence
-**Quote:** *"Studies suggest AI copilots reduce productivity on complex novel tasks (industry 2025-2026)"*
-**Asked at:** Generic
-**Difficulty:** ⭐⭐ (medium)
-**Related reading:** [day-14-ai.md](../../week-2/day-14-ai.md)
+**Source:** [Module 9 Section 9.8 senior/junior rubric](../../ai-mastery/workflow-building/module-9-skill-authoring-craft.md#98) + [Simon Willison "Claude Skills"](https://simonwillison.net/2025/Oct/16/claude-skills/) + [Mitchell Hashimoto "Non-trivial vibing"](https://mitchellh.com/writing/non-trivial-vibing) — 2025, ✅ high-confidence
+**Quote:** *"I'm not shipping code I don't understand."* (Mitchell Hashimoto)
+**Asked at:** Generic (hiring senior signal — Grab, Shopify, Stripe)
+**Difficulty:** ⭐⭐⭐ (hard)
+**Related reading:** [module-9-skill-authoring-craft.md](../../ai-mastery/workflow-building/module-9-skill-authoring-craft.md#98)
 
 #### 🇻🇳 Trả lời
 
-Cryptography, auth flow, critical business logic, debugging race condition, security review. Any task cần context AI thiếu, hoặc legal/compliance.
+10-row senior/junior checklist từ Module 9 Section 9.8:
+
+| # | Junior | Senior |
+|---|--------|--------|
+| 1 | 1 prompt → copy AI output | Fill template 9.1 trước; AI drafts; human rewrites 30-60% safety + negative examples |
+| 2 | 1 happy-path test → ship | 14-point checklist + ≥ 3 live scenarios (Anthropic ship rule) |
+| 3 | "handle errors appropriately" | Error class A/B/C enumerated với response cụ thể |
+| 4 | Không cost tracking | Budget hook: abort nếu tokens > N; log tokens per phase |
+| 5 | Ad-hoc self-test | Claude-A / Claude-B pattern — fresh Claude load skill, chạy real tasks |
+| 6 | SKILL.md unbounded | ≤ 500 lines (Progressive Disclosure); nested files for detail |
+| 7 | Accept AI blindly | Line-by-line diff review; Grab văn hóa "critical review" |
+| 8 | Không có negative examples | ≥ 2 incidents encoded (date + what + rule) |
+| 9 | 1 model single-shot | Oracle plan trên model mạnh → execute cheap; git worktree parallel attempts (Hashimoto pattern) |
+| 10 | Ship + quên | Weekly re-eval; semver SKILL.md; track judge alignment drift |
+
+Portfolio evidence: 2 skill trong repo this — `jira-to-pr` rewrite (template-compliant, 14/14 verify) + `skill-review-pr` (4-dimension parallel subagent, 2 negative examples encoded).
 
 **Điểm interviewer hay đào sâu:**
-- complexity threshold
-- training-data recency gap
-- prompt-injection risk in agentic workflow
+- Progressive Disclosure (vì sao ≤ 500 lines)
+- Claude-A / Claude-B — ai viết, ai test
+- Simon Willison quote: tại sao Skills matter hơn MCP cho một số case
 
 #### 🇬🇧 Answer
 
-Crypto, auth, critical business rules, race condition debugging, security/compliance reviews — anything needing deep context AI lacks.
+Senior distinguishes on 10 behaviors (Module 9 Section 9.8):
+
+1. Junior: 1 prompt → copy. Senior: fills template 9.1 first, AI drafts prose, human rewrites safety + negative examples 30-60%.
+2. Junior: happy-path test → ship. Senior: 14-point checklist + ≥ 3 live scenarios per Anthropic ship-checklist.
+3. Junior: *"handle errors appropriately."* Senior: error class A/B/C enumerated with specific response per class.
+4. Junior: no cost tracking. Senior: budget hook, abort on token overrun.
+5. Junior: ad-hoc self-test. Senior: Claude-A / Claude-B — fresh Claude loads skill, runs real tasks.
+6. Junior: SKILL.md unbounded. Senior: ≤ 500 lines, Progressive Disclosure.
+7. Junior: accepts AI blindly. Senior: line-by-line review (Grab culture).
+8. Junior: no negative examples. Senior: ≥ 2 incidents encoded with date + rule.
+9. Junior: one-shot one model. Senior: oracle-plan on strong model, execute cheap; git worktree for parallel attempts (Hashimoto's pattern).
+10. Junior: ship + forget. Senior: weekly re-eval, semver, track judge drift.
+
+Mitchell Hashimoto's anchor quote: *"I'm not shipping code I don't understand."* I'd point at our `jira-to-pr` rewrite and `skill-review-pr` skill as portfolio proof — both pass 14/14 verify checklist with 2 negative examples each.
 
 **What interviewers probe deeper:**
-- complexity threshold
-- training-data recency gap
-- prompt-injection risk in agentic workflow
+- Progressive Disclosure — why ≤ 500 lines
+- Claude-A / Claude-B — who writes, who tests
+- Simon Willison's argument: why Skills may matter more than MCP for some cases
 
 #### 🪤 Trap / common wrong answer
 
-> Letting AI design DB schema without domain understanding.
+> "Senior = viết nhiều prompt hơn." → Sai hoàn toàn. Senior = ít prompt hơn + đúng template + có verify + có negative examples. Prompt nhiều = junior signal (chưa có methodology).
 
 #### 🔗 Follow-up questions
 
-- *complexity threshold?*
-- *training-data recency gap?*
-- *prompt-injection risk in agentic workflow?*
+- *Claude-A / Claude-B pattern khác peer-review thế nào?*
+- *Progressive Disclosure — token budget mỗi level?*
+- *Negative examples từ incident thật — ví dụ cụ thể?*
 
 ---
 

@@ -97,6 +97,8 @@ Claude Code matcher description → invoke skill → body prompt loaded vào con
 
 **Pass criteria:** Skill trigger được từ cả `/command` và natural prompt. Output có markdown table hợp lệ.
 
+> **Deeper authoring methodology:** For the canonical industry template, 7-step authoring process, 4 verify methods, and the senior/junior rubric — see [Module 9: Skill Authoring Craft](module-9-skill-authoring-craft.md). Module 3.1 covers the SKILL.md anatomy; Module 9 covers the discipline around authoring and verifying one end-to-end.
+
 ---
 
 ## 3.2 — Wire existing MCP servers

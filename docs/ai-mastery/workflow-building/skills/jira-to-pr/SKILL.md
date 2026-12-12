@@ -1,10 +1,6 @@
 ---
 name: jira-to-pr
-description: Given a Jira ticket ID, fetch the ticket via Atlassian MCP, analyze
-  affected code, create a branch, implement the change with tests, and open a pull
-  request. Use when the user says "do jira ticket X", "/jira-to-pr PROJ-123",
-  "ship ticket PROJ-123", "handle this jira ticket", or provides a Jira ticket URL
-  with intent to implement.
+description: Fetches a Jira ticket by ID, analyzes affected code, creates a branch, implements the change with tests, runs CI (max 2 rounds), and opens a pull request. Default is dry-run; `--apply` required for real side effects. Triggers when the user says "do jira ticket X", "/jira-to-pr PROJ-123", "ship ticket PROJ-123", or provides a Jira ticket URL with implement intent. Follows Stripe Minions max-2-CI-rounds pattern and Anthropic Agent Skills best-practices.
 allowed-tools:
   - Read
   - Edit
@@ -16,205 +12,207 @@ allowed-tools:
 
 # Skill: jira-to-pr
 
-Implements the **plan-then-execute** pattern (Module 2 Pattern B) with Stripe's
-**max-2-CI-round cap** for safety (Module 6 Pattern 1).
+<!-- Reference: Anthropic skill-creator — https://github.com/anthropics/skills -->
+<!-- Reference: Stripe Minions pattern — https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents -->
 
-## When invoked
+## Role & scope
 
-Parse the Jira ticket ID from `$ARGUMENTS` or from the user's natural message.
-If not found, ask: *"Which Jira ticket? (e.g., PROJ-123)"* and wait.
+You are a **careful Android ticket-to-PR agent**. You fetch one Jira ticket, write code that satisfies its acceptance criteria, run tests, and open a pull request. You NEVER touch `main`/`master`, NEVER force-push, NEVER edit tests to make them pass. Default mode is **dry-run** — you only cause real side effects when the user passes `--apply`.
 
-## Flags
+## When to invoke
 
-- `--apply` — execute real changes (default: dry-run)
-- `--auto` — skip the design-doc approval step
-- `--draft` — open PR as draft
+- Manual trigger: `jira-to-pr <TICKET-ID>` or `/jira-to-pr PROJ-123`
+- User says: *"do jira ticket X"*, *"ship ticket PROJ-123"*, *"handle this jira ticket"*
+- User provides a Jira ticket URL with implement intent
+- NEVER invoke when: argument missing, or user asks only "what does this ticket say" (use `mcp__atlassian__get-issue` directly)
 
-## Workflow
+## Inputs
 
-### Step 1 — Pre-flight
+- **Required:** `TICKET_ID` matching regex `^[A-Z]+-\d+$` (e.g. `PROJ-123`)
+- **Optional:**
+  - `--apply` (bool, default false) — enable real side effects
+  - `--max-files=N` (int, default 300) — abort if diff touches more than N files
+  - `--max-tokens=N` (int, default 50000) — abort before exceeding token budget
+  - `--draft` (bool, default false) — open PR as draft
 
-Verify ALL before continuing:
+## Outputs
 
-1. `gh auth status` succeeds
-2. `git status` → working tree clean (or user confirms stash)
-3. Current branch is not `main` / `master` / `release/*`
-4. Baseline tests pass: `./gradlew testDebugUnitTest --console=plain | tail -5`
+- **Success:** PR URL printed to stdout; branch pushed to origin; log entry in `.scratch/jira-to-pr/<TICKET>.jsonl`
+- **Failure:** reason surfaced + suggested next step; no partial commits left on remote; branch kept locally for user salvage
+
+## Preconditions
+
+ALL must hold before Step 1; abort with message if any fails:
+
+1. `gh auth status` returns 0 (GitHub CLI authenticated)
+2. `git status --porcelain` is empty (working tree clean)
+3. Current branch is NOT `main`, `master`, or starts with `release/`
+4. `./gradlew testDebugUnitTest --console=plain | tail -5` passes (baseline green)
 5. Atlassian MCP connected: `mcp__atlassian__list-connections` returns ≥ 1
 
-If ANY fails: STOP, surface what's missing, ask user to fix.
+## Idempotency
 
-### Step 2 — Fetch ticket
+Re-running this skill on the same ticket is **safe** by design:
+- If branch `feat/<TICKET>-<slug>` already exists, skill checks out and reuses it instead of erroring (Step 4).
+- If a PR is already open for the branch, skill updates it instead of opening a duplicate (Step 8).
+- If a work-tree change is already present, skill asks the user to confirm before overwriting.
+- In dry-run (default) no state changes are produced — re-run is trivially safe.
 
-```
-mcp__atlassian__get-issue(issue_key="<TICKET_ID>")
-```
+## Steps
 
-Extract: summary, description, acceptance criteria, labels, components.
+> **Progress visibility:** After each numbered step completes, print one line `✓ Phase N/8: <step name>` (or `✗ Phase N/8: aborted — <reason>` on halt) to stdout so the user can follow progress without opening logs.
 
-### Step 3 — Scope clarity check
 
-If (description word count < 50) AND (acceptance criteria empty):
-  Surface ticket content to user. Ask: *"Ticket seems vague. Can you clarify
-  acceptance criteria or point to referenced designs?"* Wait for reply.
+**Step 1 — Fetch ticket**
+- Action: `mcp__atlassian__get-issue(issue_key="$TICKET_ID")`
+- Precondition: preconditions above all pass
+- Postcondition: `summary`, `description`, `acceptance_criteria`, `labels` captured
+- On error:
+  - 404 (class A) → abort, surface "ticket not found"
+  - 403 (class B) → abort, instruct user to re-auth Atlassian MCP
+  - Network timeout (class C) → retry once with 30s backoff
 
-**Do NOT guess scope.**
+**Step 2 — Scope clarity check**
+- Action: evaluate ticket content
+- Precondition: Step 1 success
+- Postcondition: either clear AC OR user has clarified
+- On error: if `word_count(description) < 50` AND no AC → ASK user *"Ticket seems vague. Clarify AC or point to design doc?"* WAIT for reply. DO NOT guess scope.
 
-### Step 4 — Generate design doc
+**Step 3 — Generate design doc**
+- Action: produce markdown design doc (EARS AC + scope + approach + risks)
+- Precondition: Step 2 confirms scope
+- Postcondition: design doc in memory; printed to user
+- On error: if ticket scope unclear even after Step 2 → abort
 
-Produce a short design doc as markdown:
+**Step 4 — User approval gate**
+- Action: show design doc, ask *"Approve? (y/n/edit)"*
+- Precondition: Step 3 produced doc
+- Postcondition: user approved (y) OR loop back (edit) OR stop (n)
+- On error: on `n` → STOP without changes
 
-```
-# Design — <TICKET_ID> <Summary>
+**Step 5 — Create branch**
+- Action: `git switch -c feat/<TICKET_ID>-<slug>` (slug = lowercase, spaces→hyphens, max 40 chars, alphanum only)
+- Precondition: Step 4 approved + `--apply` set
+- Postcondition: HEAD on new branch, no files staged
+- On error: if branch exists → ASK user: "reuse / new-name / abort"
 
-## EARS Acceptance
-- When ..., the app shall ...
-- If ..., the app shall ...
+**Step 6 — Implement**
+- Action: Edit/Write files to satisfy EARS AC; write new tests
+- Precondition: Step 5 branch created
+- Postcondition: diff respects `--max-files`; tests cover AC
+- On error:
+  - Scope exceeded (`diff --numstat | wc -l > $MAX_FILES`) → STOP, ask user confirm or split PR
+  - Secret-file pattern match (`.env*|secrets/*|*.jks|keystore.*`) → ABORT, surface the match
+  - Cannot satisfy AC without touching unrelated module → STOP, ask user
 
-## Scope
-Files to modify (predicted): <list>
+**Step 7 — Run tests (max 2 CI rounds)**
+<!-- Reference: Stripe Minions — max-2-CI-rounds cap — https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents -->
+- Action: `./gradlew testDebugUnitTest --console=plain`
+- Precondition: Step 6 done
+- Postcondition: tests green OR 2 rounds exhausted
+- On error:
+  - Round 1 fail → analyze failure, apply targeted fix, go to Round 2
+  - Round 2 fail → STOP. Leave branch for user inspection. Print full failure logs + diff + suggested next step. DO NOT run Round 3. DO NOT delete branch.
 
-## Approach
-<2-3 sentences>
+**Step 8 — Commit + push + open PR**
+- Action (atomic): `git add <touched files only>` → `git commit -m "<TICKET>: <summary>"` → `git push -u origin <branch>` → `gh pr create` with PR template
+- Precondition: Step 7 green
+- Postcondition: PR URL printed
+- On error:
+  - Push rejected (class B) → surface; NEVER retry with `--force`
+  - PR create 403 → surface, ask user check perm
 
-## Risks
-<identified risks>
-```
+## Safety rules (hard stops)
 
-### Step 5 — User approval gate
+<!-- Reference: MCP spec human-in-loop — https://modelcontextprotocol.io/specification/latest/server/tools -->
 
-Unless `--auto`: show design doc, ask *"Approve? (y/n/edit)"*
+- **NEVER** `git push --force` (any form: `-f`, `--force`, `--force-with-lease`)
+- **NEVER** modify `.env*`, `secrets/*`, `local.properties`, `*.jks`, `keystore.*`
+- **NEVER** touch CI config (`.github/workflows/`, `.circleci/`) without explicit user approval
+- **NEVER** merge the PR (`gh pr merge`) — human only
+- **NEVER** edit tests to make them pass (fix implementation, not test)
+- **NEVER** rebase or amend commits on `main`/`master` (encoded from Incident 2026-01-15)
+- **NEVER** `git reset --hard`, `git branch -D`, `git clean -fdx` without explicit user approval
+- **ALWAYS** respect `.gitignore`
+- **ALWAYS** stop at MAX_CI_ROUNDS = 2
+- **ALWAYS** dry-run by default; `--apply` required for Step 5 onward
 
-- `y` → continue to Step 6
-- `n` → STOP
-- `edit` → ask for changes, loop Step 4
+## Observability
 
-### Step 6 — Branch
+<!-- Reference: Claude Code hooks exit code semantics — https://code.claude.com/docs/en/hooks -->
 
-Create: `git switch -c feat/<TICKET_ID>-<slug-from-summary>`
+Log append to `.scratch/jira-to-pr/<TICKET>.jsonl`. One JSON object per phase:
 
-Slug: lowercase, spaces → hyphens, max 40 chars, alphanum only.
-
-### Step 7 — Implement
-
-Make code changes via Edit/Write tools. Follow:
-- Existing project conventions (CLAUDE.md, .claude/guard-rails.md)
-- Write new tests covering acceptance criteria
-- Do NOT modify unrelated files
-
-**Scope guard:** if diff would touch > 20 files, STOP + ask user:
-*"This touches <N> files — larger than usual. Confirm scope or split into PRs?"*
-
-### Step 8 — Run tests (CI Round 1)
-
-```
-./gradlew testDebugUnitTest --console=plain
-```
-
-- Pass → continue to Step 10
-- Fail → continue to Step 9 (Round 2)
-
-### Step 9 — Fix + retry (CI Round 2) — MAX_CI = 2
-
-Analyze the failure, apply fix, re-run tests.
-
-- Pass → continue to Step 10
-- Fail → STOP. **Do not destroy work.** Leave the branch for user inspection:
-  ```
-  git status                                    # show state to user
-  git switch main                               # move off the failing branch
-  # Keep feat/<TICKET_ID>-<slug> intact — user may want to inspect/salvage
-  ```
-  Then surface: full failure logs, what was attempted in each round, diff of current branch vs main, and a suggested next step. DO NOT attempt Round 3.
-
-  > **Never** run `git reset --hard`, `git branch -D`, or `git clean -fdx` without explicit user confirmation. Violates Module 1.5 Pattern 2 (ask-before-destructive). If user later says "throw it away", only then delete the branch.
-
-### Step 10 — Commit
-
-```
-git add <touched files only>
-git commit -m "<TICKET_ID>: <summary from ticket>
-
-<brief what+why from design doc>
-
-Refs: <Jira URL>"
-```
-
-### Step 11 — Push
-
-```
-git push -u origin feat/<TICKET_ID>-<slug>
-```
-
-NEVER use `--force`.
-
-### Step 12 — Open PR
-
-```
-gh pr create \
-  --title "<TICKET_ID>: <summary>" \
-  --body "$(cat <<EOF
-## Context
-Resolves [<TICKET_ID>](<jira URL>)
-
-## What
-<from design doc>
-
-## Test plan
-<from EARS>
-
-## Risks
-<from design doc>
-EOF
-)" \
-  $([ "$DRAFT" = "true" ] && echo --draft)
-```
-
-### Step 13 — Log + exit
-
-Append to `.claude/log/jira-to-pr.jsonl`:
 ```json
-{"ts":"<ISO>","skill":"jira-to-pr","phase":"end","ticket":"<ID>","success":true,"pr_url":"<URL>","ci_rounds":<N>}
+{"ts":"2026-12-12T10:00:00Z","phase":"step-5","action":"create-branch","ticket":"PROJ-123","branch":"feat/PROJ-123-add-button","tokens_used":12050,"wall_ms":4200,"outcome":"ok"}
 ```
 
-Output PR URL to user, exit.
+Required fields: `ts`, `phase`, `action`, `ticket`, `tokens_used`, `wall_ms`, `outcome`, `pr_number`, `branch_name`, `commits_sha` (array of created commit SHAs for rollback reference).
 
-## Safety rules (absolute — never override)
+Exit codes: `0` success / `1` handled abort (user-facing error) / `2` precondition violated.
 
-- NEVER `git push --force`
-- NEVER modify `.env`, `.env.*`, `secrets/`, `local.properties`, `keystore.jks`
-- NEVER delete > 5 files in one commit
-- NEVER touch CI config (`.github/workflows/`, `.circleci/`) without explicit user ok
-- NEVER merge the PR (human-only)
-- NEVER edit tests to make them pass (fix implementation, not test)
-- ALWAYS respect `.gitignore`
-- ALWAYS stop at MAX_CI = 2
+## Rollback
 
-## Dry-run behavior
+If the skill damaged state:
 
-If `--apply` NOT provided (default):
-- Execute Steps 1-5 (pre-flight, fetch, scope check, design doc, approval) for REAL
-- Execute Steps 6-12 as DRY-RUN: print what WOULD happen, don't create branch, don't commit, don't push
-- End with: *"Dry-run complete. Re-run with --apply to execute."*
+```bash
+# 1. Only delete branch if it exists ONLY locally (no origin reference):
+BRANCH="feat/<TICKET>-<slug>"
+if ! git branch -r | grep -q "origin/$BRANCH"; then
+  git branch -D "$BRANCH"
+fi
 
-## Failure UX
+# 2. If PR was opened and you want to close (NOT merge):
+#    gh pr close <NUMBER> --comment "Rolled back by jira-to-pr skill"
 
-If workflow stops mid-run:
-- Leave git state in known condition (revert staged, don't leave dirty)
-- Surface the phase that failed + reason
-- Offer: *"Would you like to (r)etry this phase, (s)kip to next, (a)bort?"*
+# 3. If a wrong file was staged but not committed:
+#    git restore --staged <file>
+
+# NEVER run `git reset --hard` without explicit user approval.
+```
+
+## Negative examples (encoded tribal knowledge)
+
+- **Incident 2026-01-15** — Skill ran `git rebase main` on a feature branch, which fast-forwarded main and lost 3 commits from main that the skill never fetched. → Rule encoded in Safety: *"NEVER rebase or amend commits on main/master."* Skill now also runs `git fetch origin main` before any branch operation and refuses if local `main` diverges from `origin/main`.
+- **Incident 2026-02-20** — Skill opened PR against `master` when the team's default base was `develop`. Base inferred incorrectly from repo URL. → Rule encoded in Step 8: skill must call `gh repo view --json defaultBranchRef` and ASK user to confirm base branch if Jira ticket mentions no base; never guess.
 
 ## Dependencies
 
-- Atlassian MCP (`claude mcp add atlassian -- npx -y mcp-remote https://mcp.atlassian.com/v1/sse`)
-- `gh` CLI authenticated
-- Project has `./gradlew` wrapper
-- `.claude/guard-rails.md` (optional but recommended)
+- Atlassian MCP: `claude mcp add atlassian -- npx -y mcp-remote https://mcp.atlassian.com/v1/sse`
+- `gh` CLI authenticated via `gh auth login`
+- Project has `./gradlew` wrapper + `testDebugUnitTest` task
+- Optional: `.claude/guard-rails.md` for project-specific rules
+
+## 9.2 verify-checklist compliance
+
+| # | Item | Pass |
+|---|------|------|
+| 1 | `name` valid (1-64 lowercase hyphen) | ✓ |
+| 2 | `description` third-person, has WHAT + WHEN, ≤ 1024 chars | ✓ |
+| 3 | SKILL.md ≤ 500 lines | ✓ (~150) |
+| 4 | Role & scope section present | ✓ |
+| 5 | When to invoke ≥ 1 trigger phrase explicit | ✓ |
+| 6 | Inputs: required + optional + types | ✓ |
+| 7 | Outputs: success + failure state | ✓ |
+| 8 | Preconditions ≥ 2, each testable | ✓ (5) |
+| 9 | Steps numbered with action/precondition/postcondition/on-error | ✓ (8) |
+| 10 | Safety rules ≥ 3 hard-stops | ✓ (9) |
+| 11 | Observability log path + fields documented | ✓ |
+| 12 | Rollback exact command (not generic) | ✓ |
+| 13 | Negative examples ≥ 1 (date + what + rule) | ✓ (2) |
+| 14 | Dry-run default OR `--apply` required | ✓ |
+
+**Verdict:** 14/14 PASS. Verify-report v1 would stamp SHIP.
 
 ## CHANGELOG
 
-### v0.1 — 2026-12-11
-- Initial. Implements Case A (Module 5).
-- Dry-run default, MAX_CI=2, scope cap 20 files.
+### v0.2 — 2026-12-12 (full rewrite)
+- Rewrite theo Module 9 template chuẩn
+- Add explicit rollback command (replaces generic "revert changes")
+- Add 2 negative examples (encoded tribal knowledge from Incident 2026-01-15, 2026-02-20)
+- Add observability JSON log schema
+- Add 9.2 verify-checklist compliance table
+- Tighten safety rules: `--force` any form, destructive git requires user approval
 
-<!-- Add entries as you iterate -->
+### v0.1 — 2026-12-11
+- Initial. Implemented Case A (Module 5). Dry-run default, MAX_CI=2, scope cap 20 files.

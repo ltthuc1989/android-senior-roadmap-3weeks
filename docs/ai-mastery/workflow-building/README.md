@@ -67,6 +67,7 @@ Sau 8 module, bạn có thể:
 | 6 | [Industry patterns](module-6-industry.md) | 2h (reference) | 🔸 Tra khi design |
 | 7 | [Advanced](module-7-advanced.md) | 4-6h | 🔹 Sau 2 case studies |
 | 8 | [Capstone](module-8-capstone.md) | 6-10h | ⭐ Must (portfolio) |
+| 9 | [Skill Authoring Craft](module-9-skill-authoring-craft.md) | 5-6h | ⭐ Must (template chuẩn + verify methodology) |
 
 ---
 
@@ -109,6 +110,7 @@ Trả lời tự thân — nếu **dưới 6/10 đúng** cuối curriculum = c�
 - [Module 2 — Design method](module-2-design.md) *(EARS + decomposition + architecture choice)*
 - [Module 3 — Implement](module-3-implement.md) *(skill + MCP + hook + orchestration)*
 - [Module 4 — Verify + Iterate](module-4-verify.md) *(test + log + measure)*
+- [Module 9 — Skill Authoring Craft](module-9-skill-authoring-craft.md) *(template chuẩn industry + 4 verify methods — senior differentiator)*
 
 ### Case studies (chọn 3-4 làm thực chiến)
 - [Case A — Jira → PR](case-studies/case-a-jira-to-pr.md) *(basic, plan-then-execute)*
@@ -127,8 +129,13 @@ Trả lời tự thân — nếu **dưới 6/10 đúng** cuối curriculum = c�
 ### Capstone
 - [Module 8 — Capstone](module-8-capstone.md) *(tự chọn objective, ship 1 workflow)*
 
+### Skill Authoring Craft (must — distinguishes senior from junior)
+- [Module 9 — Skill Authoring Craft](module-9-skill-authoring-craft.md) *(template chuẩn, 7-step process, 4 verify methods — research-backed với 32 citations)*
+- [Cheatsheet 1 page](skill-authoring-cheatsheet.md) *(in / screenshot ref)*
+
 ### Installable skills (portfolio)
-- [skills/jira-to-pr/SKILL.md](skills/jira-to-pr/SKILL.md)
+- [skills/jira-to-pr/SKILL.md](skills/jira-to-pr/SKILL.md) *(v0.2 — rewritten theo Module 9 template)*
+- [skills/skill-review-pr/SKILL.md](skills/skill-review-pr/SKILL.md) *(⭐ new — 4-dimension parallel subagent reviewer)*
 - [skills/android-agentless-fix/SKILL.md](skills/android-agentless-fix/SKILL.md)
 
 ---
