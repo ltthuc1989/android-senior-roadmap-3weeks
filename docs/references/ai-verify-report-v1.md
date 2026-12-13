@@ -156,7 +156,7 @@ Research notes include HN skepticism: "SDD slows them down for small features." 
 
 **L5. `claude mcp add context7` command accuracy** — `day-a07-mcp.md:51, 60-61`.
 `context7` isn't a built-in first-party server; it's a community server from Upstash. The syntax `claude mcp add context7` may not work without specifying the server URL/command.
-**Fix:** Show the full command: `claude mcp add --transport http context7 https://mcp.context7.com/mcp` (or current URL — verify) and note it's third-party.
+**Fix:** Show the full command: `claude mcp add --transport http context7 https://context7.com/` (or current URL — verify) and note it's third-party.
 
 **L6. Checkpoint in A07 claims "stdio vs SSE" but spec 2026-07-28 moved to HTTP streaming** — `day-a07-mcp.md:170, 178`.
 SSE is being superseded by streamable HTTP in the 2026-07-28 spec.

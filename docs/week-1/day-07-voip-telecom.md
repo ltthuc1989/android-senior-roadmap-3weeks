@@ -467,12 +467,12 @@ Viết 1 Activity full-screen incoming call + CallStyle notification. Test:
 - [Signal Protocol](https://signal.org/docs/)
 
 ### FCM
-- [High-priority FCM](https://firebase.google.com/docs/cloud-messaging/concept-options#setting-the-priority-of-a-message)
+- [FCM message priority](https://firebase.google.com/docs/cloud-messaging/android/message-priority)
 - [FCM best practices](https://firebase.google.com/docs/cloud-messaging/android/receive)
 
 ### KMP
 - [Kotlin Multiplatform docs](https://kotlinlang.org/docs/multiplatform.html)
-- [KMP Wizard](https://kmp.jetbrains.com/)
+- [Get started with Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform-get-started.html)
 - [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/)
 
 ---

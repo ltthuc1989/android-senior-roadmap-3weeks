@@ -98,7 +98,7 @@ Grab **không public** câu hỏi interview của Interactive Communications tea
 | 04-architecture | [day-04](../../week-1/day-04-architecture.md) |
 | 05-compose | [day-06a](../../week-1/day-06a-compose-fundamentals.md), [day-06b](../../week-1/day-06b-compose-advanced.md) |
 | 09-performance | [day-11b-observability](../../week-2/day-11b-observability.md) |
-| 11-system-design | [day-18-sysdesign-chat](../../week-3/day-18-sysdesign-chat.md), [day-19-sysdesign-ride-payment](../../week-3/day-19-sysdesign-ride-payment.md) |
+| 11-system-design | [day-18-sysdesign-chat](../../week-3/day-18-sysdesign-chat.md), [day-19-sysdesign-ride](../../week-3/day-19-sysdesign-ride.md) |
 | 13-behavioral | [day-21-behavioral](../../week-3/day-21-behavioral.md) + [`behavioral-star.md`](../behavioral-star.md) 10 stories |
 | 14-grab-voip-webrtc | [day-07-voip-telecom](../../week-1/day-07-voip-telecom.md) |
 | 15-grab-chat-realtime | [day-18-sysdesign-chat](../../week-3/day-18-sysdesign-chat.md) |
@@ -124,4 +124,4 @@ Grab **không public** câu hỏi interview của Interactive Communications tea
 4. **V2 fix fork**: apply BLOCKER + HIGH findings
 
 JSON input: `/private/tmp/claude-501/s/263106110362/scratchpad/interview-questions-research.json`
-Verify audit trail: [`../interview-questions-verify-report.md`](../interview-questions-verify-report.md) *(sau khi V2 chạy xong)*
+Verify audit trail: [`../interview-questions-verify-report-v1.md`](../interview-questions-verify-report-v1.md)

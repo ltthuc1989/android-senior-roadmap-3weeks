@@ -226,6 +226,6 @@ touch feature/chat/src/main/.../ChatViewModel.kt
 
 - [Now in Android — multi-module](https://github.com/android/nowinandroid)
 - [Guide to modularization](https://developer.android.com/topic/modularization)
-- [Convention plugins](https://developer.android.com/studio/build/kotlin-dsl)
+- [Migrate your build configuration from Groovy to KTS](https://developer.android.com/build/migrate-to-kotlin-dsl)
 - [Play Feature Delivery](https://developer.android.com/guide/playcore/feature-delivery)
 - [Version catalog docs](https://docs.gradle.org/current/userguide/platforms.html)

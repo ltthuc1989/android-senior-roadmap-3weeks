@@ -287,7 +287,7 @@ Each commit passes its own tests. Easy to bisect.
 ## 10. Resources
 
 - Grab Message Center (public Engineering blog, search engineering.grab.com for "Message Center" / "Hermes")
-- OkHttp WebSocket: https://square.github.io/okhttp/5.x/okhttp/okhttp3/-web-socket/
+- OkHttp WebSocket: https://github.com/square/okhttp
 - Turbine (Flow testing): https://github.com/cashapp/turbine
 - kotlinx.coroutines test: https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/
 - Exponential backoff + jitter (AWS Architecture Blog): https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/

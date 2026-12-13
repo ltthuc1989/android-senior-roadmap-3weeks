@@ -118,7 +118,7 @@ Claude Code feature (June 2026) that orchestrates **many agents in a single work
 
 ### Who + source
 - **Anthropic** (Claude Code team)
-- Sources: [InfoQ announcement](https://infoq.com/news/2026/06/dynamic-workflows-claude-code) · [Anthropic Skills blog](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) · [Building agents with Skills](https://claude.com/blog/building-agents-with-skills-equipping-agents-for-specialized-work)
+- Sources: [InfoQ announcement](https://infoq.com/news/2026/06/dynamic-workflows-claude-code) · [Anthropic Skills blog](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) · [Anthropic — Writing Tools for Agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
 
 ### When
 - Task too complex for single agent context
@@ -172,7 +172,7 @@ Princeton NLP: performance of coding agent determined **by tool interface design
 
 ### Who + source
 - **Princeton NLP** (John Yang, Carlos Jimenez et al.)
-- Sources: [SWE-agent paper](https://arxiv.org/abs/2405.15793) · [ACI background](https://princeton-nlp.github.io/SWE-agent/background/aci)
+- Sources: [SWE-agent paper](https://arxiv.org/abs/2405.15793) · [ACI background](https://swe-agent.com/latest/background/aci/)
 
 ### Key ACI design choices
 1. **Linter gate** — `edit` command runs syntax linter immediately; blocks syntactically-broken edits

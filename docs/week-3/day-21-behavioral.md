@@ -207,7 +207,7 @@ R — Result (45s)
 
 ## 🔗 Resources
 
-- [Grab culture & values](https://www.grab.careers/en/about)
+- [Grab careers](https://www.grab.careers/en/)
 - [STAR method guide](https://www.themuse.com/advice/star-interview-method)
 - [Behavioral questions bank](https://github.com/viraptor/reverse-interview)
 

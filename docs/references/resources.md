@@ -36,10 +36,8 @@
 
 - [Grab Engineering](https://engineering.grab.com) — ⭐ Mobile architecture at Grab
 - [Uber Engineering](https://eng.uber.com) — Ride system design
-- [Instagram Engineering](https://instagram-engineering.com) — Feed, scale
 - [Pro Android Dev](https://proandroiddev.com) — Deep Android topics
 - [Android Weekly](https://androidweekly.net) — Curated weekly
-- [Android Alliance newsletter](https://www.androidalliance.io)
 
 ## 🏋️ Courses (có phí)
 

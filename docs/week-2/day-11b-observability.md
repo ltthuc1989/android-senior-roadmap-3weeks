@@ -310,7 +310,7 @@ Signature topic Grab Engineering blog.
 - [Firebase Crashlytics](https://firebase.google.com/docs/crashlytics/get-started?platform=android)
 - [Firebase Performance Monitoring](https://firebase.google.com/docs/perf-mon/get-started-android)
 - [Firebase Remote Config](https://firebase.google.com/docs/remote-config/use-config-android)
-- [FCM best practices](https://firebase.google.com/docs/cloud-messaging/concept-options)
+- [FCM best practices](https://firebase.google.com/docs/cloud-messaging)
 - [Android App Links](https://developer.android.com/training/app-links)
 - [Android Vitals](https://developer.android.com/topic/performance/vitals)
 - [App Bundle + Play Feature Delivery](https://developer.android.com/guide/playcore/feature-delivery)

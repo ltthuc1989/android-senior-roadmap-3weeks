@@ -11,7 +11,7 @@ Grab interview rất ấn tượng khi candidate biết **gọi tên hạ tầng
 ## 📚 7 bài must-read
 
 ### 1. Running Message Center service on cloud
-> **URL:** https://engineering.grab.com/running-message-center-service-on-cloud (search "Grab Message Center")
+> **URL:** https://engineering.grab.com/message-center
 
 **TL;DR (3 câu):**
 - Message Center là chat backbone của Grab, phục vụ hàng trăm triệu message/ngày.
@@ -28,7 +28,7 @@ Grab interview rất ấn tượng khi candidate biết **gọi tên hạ tầng
 ---
 
 ### 2. App Stability at scale with a layered defense
-> **URL:** https://engineering.grab.com/app-stability-at-scale
+> **URL:** https://engineering.grab.com/project-bonsai (app stability content covered in Project Bonsai series)
 
 **TL;DR:**
 - Super app Grab = 100+ module → 1 crash có thể chết toàn app nếu không isolation.
@@ -45,7 +45,7 @@ Grab interview rất ấn tượng khi candidate biết **gọi tên hạ tầng
 ---
 
 ### 3. Modularisation at scale
-> **URL:** https://engineering.grab.com/modularisation-at-scale
+> **URL:** https://engineering.grab.com/ (search "modularisation" / "modularization")
 
 **TL;DR:**
 - Grab app có 100+ Gradle module; monorepo.
@@ -163,6 +163,5 @@ Grab interview rất ấn tượng khi candidate biết **gọi tên hạ tầng
 ## 🔗 Resources
 
 - [Grab Engineering Blog home](https://engineering.grab.com)
-- [Grab tech talks YouTube](https://www.youtube.com/@GrabTech)
 - [Grab Open Source](https://github.com/grab)
 - Fallback nếu bài gốc 404: search "site:engineering.grab.com <topic>"

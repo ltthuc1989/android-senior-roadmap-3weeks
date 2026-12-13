@@ -128,9 +128,9 @@ Steps:
 
 **Index file:** `MEMORY.md` (luôn loaded vào context)
 ```markdown
-- [User role](user_role.md) — Senior Android Engineer, 8yr Kotlin+XML
-- [Testing preference](feedback_testing.md) — integration tests, no mocks
-- [Grab target](project_grab.md) — Interactive Communications team
+- `user_role.md` — Senior Android Engineer, 8yr Kotlin+XML
+- `feedback_testing.md` — integration tests, no mocks
+- `project_grab.md` — Interactive Communications team
 ```
 
 **Memory types** (per frontmatter `type:`):

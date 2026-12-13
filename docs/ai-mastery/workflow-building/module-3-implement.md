@@ -600,7 +600,7 @@ git worktree remove ../candidate-1
 git worktree remove ../candidate-3
 ```
 
-Essential cho **Case E — Agentless 5-candidate pattern**: without worktrees, 5 parallel agents stomp on each other's edits. See [case-e-agentless-fix.md](../case-studies/case-e-agentless-fix.md).
+Essential cho **Case E — Agentless 5-candidate pattern**: without worktrees, 5 parallel agents stomp on each other's edits. See [case-e-agentless-fix.md](case-studies/case-e-agentless-fix.md).
 
 ### Testing skills before shipping
 
@@ -670,6 +670,5 @@ Chọn: direct / fork / fresh cho mỗi phase. Justify trong 1 câu.
 - MCP SDK TypeScript: https://github.com/modelcontextprotocol/typescript-sdk
 - MCP server examples: https://github.com/modelcontextprotocol/servers
 - Context7: https://context7.com/
-- Atlassian Remote MCP: https://community.atlassian.com/t5/Atlassian-Platform/Remote-Atlassian-MCP-Server/ba-p/2924223
 
 → Next: [Module 4 — Verify + Iterate](module-4-verify.md)

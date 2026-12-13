@@ -560,7 +560,7 @@ Rationale: <2-3 câu — vì sao pattern này, không pattern khác.>
 
 - EARS notation: https://alistairmavin.com/ears/
 - Agentless paper (UIUC): https://arxiv.org/html/2407.01489v1
-- SWE-agent ACI (Princeton): https://princeton-nlp.github.io/SWE-agent/background/aci
+- SWE-agent ACI: https://swe-agent.com/latest/background/aci/
 - Google SRE book, Postmortem culture: https://sre.google/sre-book/postmortem-culture/
 - AWS Kiro + EARS: https://dev.to/rosgluk/github-spec-kit-vs-kiro-vs-claude-code-sdd-workflows-1fi1
 

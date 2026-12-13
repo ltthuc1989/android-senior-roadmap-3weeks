@@ -192,7 +192,7 @@ class OfflineInterceptor @Inject constructor(private val net: NetworkMonitor) : 
 
 ## 🔗 Resources
 
-- [Retrofit docs](https://square.github.io/retrofit/)
-- [OkHttp recipes](https://square.github.io/okhttp/recipes/)
+- [Retrofit (GitHub)](https://github.com/square/retrofit)
+- [OkHttp (GitHub)](https://github.com/square/okhttp)
 - [Ktor client](https://ktor.io/docs/client-create-new-application.html)
 - [Moshi vs kotlinx-serialization](https://proandroiddev.com/moshi-vs-kotlinx-serialization)

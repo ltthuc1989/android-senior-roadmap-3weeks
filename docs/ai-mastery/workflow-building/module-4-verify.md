@@ -398,7 +398,7 @@ For the skill you shipped in Module 3, write 5 eval fixtures + runner. Commit sn
 
 - SPACE paper (ACM Queue 2021): https://queue.acm.org/detail.cfm?id=3454124
 - DORA metrics: https://cloud.google.com/blog/products/devops-sre/using-the-four-keys-to-measure-your-devops-performance
-- DX Core 4: https://getdx.com/research/core-4/
+- DX Core 4 (via DX Research hub): https://getdx.com/research/
 - Grab Cursor fixed-effects: https://engineering.grab.com (search "Cursor" posts)
 - Fixed-effects regression primer: https://en.wikipedia.org/wiki/Fixed_effects_model
 

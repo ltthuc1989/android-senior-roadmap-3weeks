@@ -353,8 +353,7 @@ class MessageSender @Inject constructor(
 
 ## 🔗 Resources
 
-- [OkHttp WebSocket docs](https://square.github.io/okhttp/4.x/okhttp/okhttp3/-web-socket/)
+- [OkHttp (GitHub)](https://github.com/square/okhttp)
 - [Scarlet (Tinder)](https://github.com/Tinder/Scarlet)
 - [gRPC Kotlin](https://grpc.io/docs/languages/kotlin/)
 - [WhatsApp architecture video](https://www.youtube.com/results?search_query=whatsapp+architecture)
-- [Designing chat system](https://systemdesignprep.com/chat-system)

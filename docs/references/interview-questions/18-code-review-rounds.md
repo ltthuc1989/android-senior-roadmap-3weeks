@@ -302,7 +302,7 @@ val client = OkHttpClient.Builder()
 
 4. **[Severity: BUG — runBlocking on OkHttp dispatcher]** `runBlocking` blocks the OkHttp dispatcher thread. Under load, dispatcher pool saturates → requests queue up. **Fix:** use OkHttp's synchronous API or restructure as `Authenticator` which is OkHttp's designed hook for 401 refresh (doesn't need runBlocking + handles concurrency better).
 
-5. **[Severity: BUG — Wrong primitive]** OkHttp has a dedicated [`Authenticator`](https://square.github.io/okhttp/4.x/okhttp/okhttp3/-authenticator/) interface for exactly this. Using `Interceptor` for refresh is a known antipattern — Authenticator receives the response after 4xx + handles the retry contract. **Fix:** migrate to `authenticator(AuthAuthenticator(...))` on OkHttpClient builder.
+5. **[Severity: BUG — Wrong primitive]** OkHttp has a dedicated [`Authenticator`](https://github.com/square/okhttp) interface for exactly this. Using `Interceptor` for refresh is a known antipattern — Authenticator receives the response after 4xx + handles the retry contract. **Fix:** migrate to `authenticator(AuthAuthenticator(...))` on OkHttpClient builder.
 
 6. **[Severity: BUG — Response leak]** `response.close()` is called, but if `chain.proceed(retryReq)` throws, the original response may still have unread body in some flows. Use `response.use { ... }` pattern.
 

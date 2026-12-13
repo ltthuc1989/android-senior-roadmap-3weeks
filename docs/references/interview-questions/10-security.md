@@ -11,7 +11,7 @@
 ### Q071. Certificate pinning — implement với OkHttp, trade-off key rotation?
 **EN:** Certificate pinning with OkHttp — trade-off and key rotation?
 
-**Source:** [Standard Android interview canon](https://square.github.io/okhttp/features/https/#certificate-pinning-kt-java) — 2024, ✅ high-confidence
+**Source:** [Standard Android interview canon](https://github.com/square/okhttp) — 2024, ✅ high-confidence
 **Quote:** *"OkHttp CertificatePinner"*
 **Asked at:** Generic
 **Difficulty:** ⭐⭐⭐ (hard)
